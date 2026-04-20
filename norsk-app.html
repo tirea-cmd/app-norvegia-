@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NordRom — Platforma Românilor din Norvegia</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D6001C;
+  --red-dark:#B0001A;
+  --red-light:#FFF0F2;
+  --blue:#06f;
+  --blue-light:#E8F0FF;
+  --green:#1A8554;
+  --green-light:#E8F5EE;
+  --orange:#E07B00;
+  --orange-light:#FFF4E0;
+  --gray-50:#F6F6F6;
+  --gray-100:#EBEBEB;
+  --gray-200:#D6D6D6;
+  --gray-400:#8C8C8C;
+  --gray-600:#4A4A4A;
+  --gray-800:#1A1A1A;
+  --white:#fff;
+  --shadow:0 1px 4px rgba(0,0,0,.12),0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 24px rgba(0,0,0,.14);
+  --radius:8px;
+  --radius-lg:12px;
+}
+body{font-family:'Figtree',sans-serif;background:var(--gray-50);color:var(--gray-800);font-size:15px;min-height:100vh;padding-bottom:72px}
+
+/* ── HEADER ─────────────────────────────── */
+header{background:var(--red);position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px;height:56px}
+.logo{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px;text-decoration:none;white-space:nowrap}
+.logo span{opacity:.75;font-weight:400}
+.search-bar{flex:1;display:flex;background:#fff;border-radius:var(--radius);overflow:hidden;max-width:520px}
+.search-bar input{flex:1;border:none;outline:none;padding:0 14px;font-family:'Figtree',sans-serif;font-size:14px;color:var(--gray-800)}
+.search-bar button{background:var(--gray-800);color:#fff;border:none;padding:0 18px;cursor:pointer;font-size:18px;transition:background .15s}
+.search-bar button:hover{background:#000}
+.header-actions{display:flex;gap:8px;margin-left:auto}
+.btn-white{background:#fff;color:var(--red);border:none;padding:7px 14px;border-radius:var(--radius);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.btn-white:hover{background:#ffe8eb}
+.btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:7px 14px;border-radius:var(--radius);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.btn-outline-w:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+/* ── NAV TABS ─────────────────────────────── */
+.nav-tabs{background:#fff;border-bottom:1px solid var(--gray-100);position:sticky;top:56px;z-index:199;overflow-x:auto}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tabs-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;gap:0}
+.nav-tab{background:none;border:none;border-bottom:3px solid transparent;padding:14px 18px 11px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;color:var(--gray-400);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:color .15s;flex-shrink:0}
+.nav-tab:hover{color:var(--gray-800)}
+.nav-tab.active{color:var(--red);border-bottom-color:var(--red)}
+.nav-tab .tab-icon{font-size:16px}
+
+/* ── MAIN ─────────────────────────────── */
+.main{max-width:1100px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+
+/* ── SIDEBAR ─────────────────────────────── */
+.sidebar{}
+.sidebar-section{background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius-lg);margin-bottom:12px;overflow:hidden}
+.sidebar-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-400);padding:14px 16px 8px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;transition:background .12s;border:none;background:none;font-family:'Figtree',sans-serif;width:100%;text-align:left;font-size:14px;color:var(--gray-800)}
+.sidebar-item:hover{background:var(--gray-50)}
+.sidebar-item.active{background:var(--red-light);color:var(--red);font-weight:600}
+.sidebar-item.active .si-icon{background:var(--red);color:#fff}
+.si-icon{width:30px;height:30px;border-radius:6px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.si-label{flex:1}
+.si-count{background:var(--gray-100);color:var(--gray-600);border-radius:10px;font-size:11px;font-weight:700;padding:2px 7px}
+.sidebar-item.active .si-count{background:var(--red);color:#fff}
+
+/* ── CONTENT ─────────────────────────────── */
+.content{}
+.page{display:none}
+.page.active{display:block}
+
+/* alert banner */
+.alert-banner{background:linear-gradient(135deg,#fff8f0,#fff0f2);border:1px solid #ffd0b0;border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px;font-size:14px}
+.alert-banner .alert-icon{font-size:20px}
+.alert-banner strong{color:var(--red)}
+.alert-banner .alert-close{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--gray-400);font-size:18px;line-height:1}
+
+/* section title */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:18px;font-weight:800;color:var(--gray-800)}
+.section-sub{font-size:13px;color:var(--gray-400);margin-top:2px}
+.see-all{font-size:13px;color:var(--blue);font-weight:600;background:none;border:none;cursor:pointer;text-decoration:none}
+.see-all:hover{text-decoration:underline}
+
+/* cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.card{background:#fff;border:1.5px solid var(--gray-100);border-radius:var(--radius-lg);padding:16px;cursor:pointer;transition:all .18s;position:relative}
+.card:hover{border-color:var(--red);box-shadow:var(--shadow);transform:translateY(-2px)}
+.card-cat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.card h3{font-size:14px;font-weight:700;line-height:1.3;margin-bottom:5px}
+.card p{font-size:12.5px;color:var(--gray-400);line-height:1.45;margin-bottom:12px}
+.card-btn{display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;border:none;border-radius:6px;padding:7px 12px;font-family:'Figtree',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s}
+.card-btn:hover{background:var(--red-dark)}
+.card-btn.secondary{background:var(--gray-50);color:var(--gray-800);border:1px solid var(--gray-200)}
+.card-btn.secondary:hover{background:var(--gray-100)}
+.badge{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.3px}
+.badge.green{background:var(--green)}
+.badge.orange{background:var(--orange)}
+
+/* list items */
+.list-items{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.list-item{background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s}
+.list-item:hover{border-color:var(--red);box-shadow:var(--shadow)}
+.li-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.li-body{flex:1;min-width:0}
+.li-title{font-size:14px;font-weight:700;margin-bottom:2px}
+.li-desc{font-size:12.5px;color:var(--gray-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-action{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.li-tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px}
+.tag-free{background:var(--green-light);color:var(--green)}
+.tag-pro{background:var(--blue-light);color:var(--blue)}
+.tag-hot{background:var(--red-light);color:var(--red)}
+.tag-new{background:var(--orange-light);color:var(--orange)}
+.arrow-btn{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--gray-600);flex-shrink:0;transition:all .15s}
+.arrow-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* ── MODAL ─────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.modal-header{padding:20px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-header h2{font-size:20px;font-weight:800;line-height:1.2}
+.modal-close{background:var(--gray-100);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.modal-close:hover{background:var(--gray-200)}
+.modal-body{padding:16px 24px 24px}
+.modal-desc{color:var(--gray-600);font-size:14px;line-height:1.6;margin-bottom:20px}
+.modal-form{display:flex;flex-direction:column;gap:12px}
+.form-label{font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:4px;display:block}
+.form-input{width:100%;border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 14px;font-family:'Figtree',sans-serif;font-size:14px;outline:none;transition:border-color .15s}
+.form-input:focus{border-color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-select{width:100%;border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 14px;font-family:'Figtree',sans-serif;font-size:14px;outline:none;background:#fff;cursor:pointer}
+.btn-modal{background:var(--red);color:#fff;border:none;border-radius:var(--radius);padding:12px 24px;font-family:'Figtree',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%;transition:background .15s;margin-top:8px}
+.btn-modal:hover{background:var(--red-dark)}
+.btn-modal.secondary{background:var(--gray-50);color:var(--gray-800);border:1px solid var(--gray-200);margin-top:0}
+.btn-modal.secondary:hover{background:var(--gray-100)}
+.modal-result{background:var(--green-light);border:1px solid var(--green);border-radius:var(--radius);padding:14px;font-size:14px;color:var(--green);display:none;line-height:1.5}
+.modal-result.show{display:block}
+.modal-result.error{background:var(--red-light);border-color:var(--red);color:var(--red)}
+
+/* info rows in modal */
+.info-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--gray-100)}
+.info-row:last-child{border:none}
+.info-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.info-text h4{font-size:14px;font-weight:700;margin-bottom:2px}
+.info-text p{font-size:13px;color:var(--gray-600);line-height:1.45}
+.progress-bar{background:var(--gray-100);border-radius:4px;height:8px;overflow:hidden;margin:6px 0}
+.progress-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.score-box{text-align:center;padding:20px;background:var(--green-light);border-radius:var(--radius-lg);margin:16px 0}
+.score-n{font-size:48px;font-weight:800;color:var(--green);line-height:1}
+.score-l{font-size:14px;color:var(--gray-600);margin-top:4px}
+
+/* chat oracle */
+.chat-window{height:260px;overflow-y:auto;background:var(--gray-50);border-radius:var(--radius);padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:80%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.chat-msg.bot{background:#fff;border:1px solid var(--gray-200);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input-row{display:flex;gap:8px}
+.chat-input{flex:1;border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 14px;font-family:'Figtree',sans-serif;font-size:14px;outline:none}
+.chat-input:focus{border-color:var(--red)}
+.chat-send{background:var(--red);color:#fff;border:none;border-radius:var(--radius);padding:10px 16px;cursor:pointer;font-size:16px}
+
+/* ── BOTTOM NAV ─────────────────────────────── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--gray-100);z-index:200;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.bottom-nav-inner{display:flex;justify-content:space-around;max-width:600px;margin:0 auto}
+.bn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px 8px;cursor:pointer;color:var(--gray-400);font-size:10px;font-weight:600;border:none;background:none;font-family:'Figtree',sans-serif;flex:1;transition:color .15s}
+.bn .bn-icon{font-size:22px;line-height:1}
+.bn.active{color:var(--red)}
+
+/* ── SOS CARD ─────────────────────────────── */
+.sos-card{background:linear-gradient(135deg,#fff0f2,#fff8f0);border:2px solid var(--red);border-radius:var(--radius-lg);padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:20px;cursor:pointer;transition:all .18s}
+.sos-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.sos-icon{width:52px;height:52px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;animation:pulsered 2s infinite}
+@keyframes pulsered{0%,100%{box-shadow:0 0 0 0 rgba(214,0,28,.4)}50%{box-shadow:0 0 0 8px rgba(214,0,28,0)}}
+.sos-text h3{font-size:16px;font-weight:800;color:var(--red)}
+.sos-text p{font-size:13px;color:var(--gray-600);margin-top:2px}
+.sos-btn{margin-left:auto;background:var(--red);color:#fff;border:none;border-radius:var(--radius);padding:10px 18px;font-family:'Figtree',sans-serif;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+
+/* stats row */
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat-box{background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius-lg);padding:14px;text-align:center}
+.stat-n{font-size:24px;font-weight:800;color:var(--red)}
+.stat-l{font-size:12px;color:var(--gray-400);margin-top:2px}
+
+/* color helpers for icons */
+.bg-red{background:var(--red-light)} .bg-blue{background:var(--blue-light)} .bg-green{background:var(--green-light)} .bg-orange{background:var(--orange-light)} .bg-gray{background:var(--gray-100)}
+
+@media(max-width:760px){
+  .main{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .bottom-nav{display:block}
+  .header-actions .btn-outline-w{display:none}
+  .cards{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:400px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">Nord<span>Rom</span></a>
+    <div class="search-bar">
+      <input id="globalSearch" type="text" placeholder="Caută serviciu, lege, formular...">
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline-w" onclick="openModal('modal-login')">Intră în cont</button>
+      <button class="btn-white" onclick="openModal('modal-register')">Înregistrare</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="nav-tab active" onclick="switchPage('home',this)"><span class="tab-icon">🏠</span>Acasă</button>
+    <button class="nav-tab" onclick="switchPage('contabilitate',this)"><span class="tab-icon">🧾</span>Contabilitate</button>
+    <button class="nav-tab" onclick="switchPage('legal',this)"><span class="tab-icon">⚖️</span>Juridic</button>
+    <button class="nav-tab" onclick="switchPage('imobiliare',this)"><span class="tab-icon">🏘️</span>Imobiliare</button>
+    <button class="nav-tab" onclick="switchPage('munca',this)"><span class="tab-icon">💼</span>Muncă</button>
+    <button class="nav-tab" onclick="switchPage('granturi',this)"><span class="tab-icon">💡</span>Granturi</button>
+    <button class="nav-tab" onclick="switchPage('imigrare',this)"><span class="tab-icon">🛂</span>Imigrare</button>
+    <button class="nav-tab" onclick="switchPage('comunitate',this)"><span class="tab-icon">🤝</span>Comunitate</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Categorii</div>
+      <button class="sidebar-item active" onclick="switchPage('home',null,this)">
+        <div class="si-icon">🏠</div><span class="si-label">Acasă</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('contabilitate',null,this)">
+        <div class="si-icon">🧾</div><span class="si-label">Contabilitate & Taxe</span><span class="si-count">15</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('legal',null,this)">
+        <div class="si-icon">⚖️</div><span class="si-label">Juridic & Contracte</span><span class="si-count">10</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('imobiliare',null,this)">
+        <div class="si-icon">🏘️</div><span class="si-label">Imobiliare & Chirii</span><span class="si-count">8</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('munca',null,this)">
+        <div class="si-icon">💼</div><span class="si-label">Muncă & Salariu</span><span class="si-count">7</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('granturi',null,this)">
+        <div class="si-icon">💡</div><span class="si-label">Granturi & Finanțare</span><span class="si-count">5</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('imigrare',null,this)">
+        <div class="si-icon">🛂</div><span class="si-label">Imigrare & Documente</span><span class="si-count">6</span>
+      </button>
+      <button class="sidebar-item" onclick="switchPage('comunitate',null,this)">
+        <div class="si-icon">🤝</div><span class="si-label">Comunitate</span><span class="si-count">5</span>
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Urgențe</div>
+      <button class="sidebar-item" onclick="openModal('modal-sos')">
+        <div class="si-icon" style="background:#fff0f2">🆘</div><span class="si-label" style="color:var(--red);font-weight:700">Buton SOS Juridic</span>
+      </button>
+      <button class="sidebar-item" onclick="openModal('modal-oracle')">
+        <div class="si-icon" style="background:#e8f0ff">🧠</div><span class="si-label">Oracle AI — Legi</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- PAGE: HOME -->
+    <div class="page active" id="page-home">
+      <div class="alert-banner" id="alertBanner">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>Termen MVA</strong> — Declarația trimestrială scade în 10 zile. <button onclick="openModal('modal-mva')" style="background:none;border:none;color:var(--blue);cursor:pointer;font-weight:600;font-family:'Figtree',sans-serif">Verifică acum →</button></div>
+        <button class="alert-close" onclick="document.getElementById('alertBanner').style.display='none'">✕</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><div class="stat-n">12.4k</div><div class="stat-l">Utilizatori activi</div></div>
+        <div class="stat-box"><div class="stat-n">46</div><div class="stat-l">Module disponibile</div></div>
+        <div class="stat-box"><div class="stat-n">2.1M kr</div><div class="stat-l">Granturi accesate</div></div>
+      </div>
+
+      <div class="sos-card" onclick="openModal('modal-sos')">
+        <div class="sos-icon">🆘</div>
+        <div class="sos-text">
+          <h3>Butonul de Urgență Juridică</h3>
+          <p>Acces instant avocat partener — concediere, evacuare, accident. Răspuns în &lt;2 ore.</p>
+        </div>
+        <button class="sos-btn">Apasă SOS</button>
+      </div>
+
+      <div class="section-header">
+        <div><div class="section-title">Servicii populare</div><div class="section-sub">Cele mai folosite de comunitate</div></div>
+      </div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-orgcheck')">
+          <div class="li-icon bg-red">🛡️</div>
+          <div class="li-body"><div class="li-title">Scut Anti-Fraudă Furnizori (Org.nr)</div><div class="li-desc">Verificare instant Org.nr, MVA-status și bonitate firmă în Brreg</div></div>
+          <div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div>
+        </div>
+        <div class="list-item" onclick="openModal('modal-factura')">
+          <div class="li-icon bg-blue">📄</div>
+          <div class="li-body"><div class="li-title">Facturare Proof KID/MVA</div><div class="li-desc">Generare facturi conforme cu KID, MVA și integrare contabilă</div></div>
+          <div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div>
+        </div>
+        <div class="list-item" onclick="openModal('modal-contract-check')">
+          <div class="li-icon bg-orange">💼</div>
+          <div class="li-body"><div class="li-title">Verificator Contract Muncă</div><div class="li-desc">Analizăm contractul tău — salariu, concediu, Arbeidstilsynet</div></div>
+          <div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div>
+        </div>
+        <div class="list-item" onclick="openModal('modal-oracle')">
+          <div class="li-icon bg-blue">🧠</div>
+          <div class="li-body"><div class="li-title">Oracle AI — Expert Legi Norvegiene</div><div class="li-desc">Chatbot specializat Arbeidsmiljøloven, Skatteloven, Husleieloven</div></div>
+          <div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div>
+        </div>
+        <div class="list-item" onclick="openModal('modal-cashflow')">
+          <div class="li-icon bg-green">📊</div>
+          <div class="li-body"><div class="li-title">Cash-Flow Predictiv + Alertă MVA</div><div class="li-desc">Previzionare 90 zile — zero surprize fiscale</div></div>
+          <div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div><div class="section-title">Acces rapid</div></div>
+        <button class="see-all" onclick="switchPage('contabilitate',document.querySelectorAll('.nav-tab')[1])">Vezi toate →</button>
+      </div>
+      <div class="cards">
+        <div class="card" onclick="openModal('modal-diurna')">
+          <div class="card-cat-icon bg-orange">🧮</div>
+          <h3>Calculator Diurnă</h3>
+          <p>Statens satser 2025 — calcul automat</p>
+          <button class="card-btn">Calculează</button>
+        </div>
+        <div class="card" onclick="openModal('modal-inkasso')">
+          <div class="card-cat-icon bg-red">📬</div>
+          <h3>Inkasso Automat</h3>
+          <p>Recuperare facturi neachitate</p>
+          <button class="card-btn">Activează</button>
+          <span class="badge">Pro</span>
+        </div>
+        <div class="card" onclick="openModal('modal-chirie')">
+          <div class="card-cat-icon bg-blue">🏠</div>
+          <h3>Vânător Chirii</h3>
+          <p>Alerte FINN/Hybel instant</p>
+          <button class="card-btn">Setează alertă</button>
+        </div>
+        <div class="card" onclick="openModal('modal-granturi')">
+          <div class="card-cat-icon" style="background:var(--green-light)">💡</div>
+          <h3>Vânător Granturi</h3>
+          <p>Innovasjon Norge & Enova</p>
+          <button class="card-btn">Găsește</button>
+          <span class="badge green">Hot</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: CONTABILITATE -->
+    <div class="page" id="page-contabilitate">
+      <div class="section-header">
+        <div><div class="section-title">🧾 Contabilitate & Taxe</div><div class="section-sub">15 servicii disponibile</div></div>
+      </div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-orgcheck')"><div class="li-icon bg-red">🛡️</div><div class="li-body"><div class="li-title">Scut Anti-Fraudă Furnizori (Org.nr)</div><div class="li-desc">Verificare Brreg, bonitate, MVA activ</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-factura')"><div class="li-icon bg-blue">📄</div><div class="li-body"><div class="li-title">Facturare Proof KID/MVA</div><div class="li-desc">Generare & trimitere facturi conforme</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-mva')"><div class="li-icon bg-orange">📊</div><div class="li-body"><div class="li-title">Declarație MVA (Merverdiavgift)</div><div class="li-desc">Completare și trimitere automată Altinn</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-cashflow')"><div class="li-icon bg-green">💹</div><div class="li-body"><div class="li-title">Cash-Flow Predictiv + Alertă MVA</div><div class="li-desc">Previzionare 90 zile cu alertă scadențe</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-diurna')"><div class="li-icon bg-orange">🧮</div><div class="li-body"><div class="li-title">Calculator Diurnă (Statens satser)</div><div class="li-desc">Diurnă zilnică conform tarifelor de stat 2025</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-arkiv')"><div class="li-icon bg-blue">📁</div><div class="li-body"><div class="li-title">Arhivare Digitală 5 ani</div><div class="li-desc">Conform Bokføringsloven — stocare securizată</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-inkasso')"><div class="li-icon bg-red">📬</div><div class="li-body"><div class="li-title">Inkasso Automat</div><div class="li-desc">Purring → Inkasso → Namsfogden automat</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-deduceri')"><div class="li-icon bg-green">💰</div><div class="li-body"><div class="li-title">Vânător Deduceri Fiscale</div><div class="li-desc">Bani înapoi — transport, unelte, home office</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-semafor')"><div class="li-icon bg-orange">🚦</div><div class="li-body"><div class="li-title">Semaforul Taxelor</div><div class="li-desc">Evitare Baksmell — planificare impozit</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-triaj')"><div class="li-icon bg-blue">🤖</div><div class="li-body"><div class="li-title">Triaj Automat AI (Import contabil)</div><div class="li-desc">Clasificare automată cheltuieli din bank CSV</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-hobby')"><div class="li-icon bg-orange">🏷️</div><div class="li-body"><div class="li-title">Test Hobby vs. Business</div><div class="li-desc">Când devii obligat ENK/AS conform Skatteetaten</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-lonnsopp')"><div class="li-icon bg-green">📋</div><div class="li-body"><div class="li-title">Calculator Lønnsoppgave</div><div class="li-desc">Declarare venit mic — limita 1000 kr / an</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-ocazional')"><div class="li-icon bg-blue">🔢</div><div class="li-body"><div class="li-title">Monitor Limită 6.000 NOK</div><div class="li-desc">Muncă ocazională legală fără ENK</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-plati')"><div class="li-icon bg-green">💳</div><div class="li-body"><div class="li-title">Plăți Automate Facturi (Avtalegiro)</div><div class="li-desc">Configurare plată automată BankID</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-abonamente')"><div class="li-icon bg-red">📱</div><div class="li-body"><div class="li-title">Management Abonamente</div><div class="li-desc">Detectare & anulare abonamente uitate</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: LEGAL -->
+    <div class="page" id="page-legal">
+      <div class="sos-card" onclick="openModal('modal-sos')">
+        <div class="sos-icon">🆘</div>
+        <div class="sos-text"><h3>Butonul de Urgență Juridică — SOS</h3><p>Avocat partener disponibil acum — răspuns în &lt;2 ore</p></div>
+        <button class="sos-btn">Apasă SOS</button>
+      </div>
+      <div class="section-header"><div><div class="section-title">⚖️ Juridic & Contracte</div><div class="section-sub">10 servicii disponibile</div></div></div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-oracle')"><div class="li-icon bg-blue">🧠</div><div class="li-body"><div class="li-title">Expertul „Oracle" — Chatbot Legi</div><div class="li-desc">Arbeidsmiljøloven, Husleieloven, Skatteloven în română</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-contract-gen')"><div class="li-icon bg-green">📝</div><div class="li-body"><div class="li-title">Generator Contracte Bulletproof</div><div class="li-desc">Contracte muncă, servicii, subânchiriere — conforme</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-contract-check')"><div class="li-icon bg-orange">💼</div><div class="li-body"><div class="li-title">Verificator Contract Muncă</div><div class="li-desc">Analiză AI — salariu minim, ore, concediu legal</div></div><div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-reclamatii')"><div class="li-icon bg-red">📂</div><div class="li-body"><div class="li-title">Filtru Reclamații / Dosar Digital</div><div class="li-desc">Organizare dovezi, termene, corespondență pt avocat</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-termene')"><div class="li-icon bg-orange">⏱️</div><div class="li-body"><div class="li-title">Monitor Termene de Apel</div><div class="li-desc">Alerte contestații — să nu ratezi niciun termen</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-accident')"><div class="li-icon bg-red">🚨</div><div class="li-body"><div class="li-title">Draft Accident / Dovezi AI</div><div class="li-desc">Generare raport pentru instanță sau asigurare</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-duediligence')"><div class="li-icon bg-blue">🔍</div><div class="li-body"><div class="li-title">Raport Risc Firme Noi (Due Diligence)</div><div class="li-desc">Verificare completă înainte de parteneriat</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-consultatie')"><div class="li-icon bg-green">📹</div><div class="li-body"><div class="li-title">Consultații Video Plătite</div><div class="li-desc">Booking instant avocat sau contabil partener</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-altinn')"><div class="li-icon bg-orange">🌐</div><div class="li-body"><div class="li-title">Traducător Altinn/NAV</div><div class="li-desc">Formulare traduse și explicate pas cu pas</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-sanatate')"><div class="li-icon bg-green">🏦</div><div class="li-body"><div class="li-title">Viză Sănătate Financiară (Credit casă)</div><div class="li-desc">Raport complet pt bancă — Gjeldsregisteret</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: IMOBILIARE -->
+    <div class="page" id="page-imobiliare">
+      <div class="section-header"><div><div class="section-title">🏘️ Imobiliare & Chirii</div><div class="section-sub">8 servicii disponibile</div></div></div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-chirie')"><div class="li-icon bg-red">🔔</div><div class="li-body"><div class="li-title">Vânător Chirii „Prima Șansă"</div><div class="li-desc">Alerte SMS/push FINN.no & Hybel — instant</div></div><div class="li-action"><span class="li-tag tag-hot">🔥 Hot</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-buyrent')"><div class="li-icon bg-blue">⚖️</div><div class="li-body"><div class="li-title">Analiză Chirie vs. Rată</div><div class="li-desc">Cumpărare vs. chirie — calcul pe 10 ani</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-dokumentavgift')"><div class="li-icon bg-orange">🏷️</div><div class="li-body"><div class="li-title">Calculator Taxe Mutare (Dokumentavgift)</div><div class="li-desc">2.5% Dokumentavgift + Tinglysning</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-radar')"><div class="li-icon bg-green">📡</div><div class="li-body"><div class="li-title">Radar Camere/Garsoniere</div><div class="li-desc">Subânchiriere legală — ce se poate și ce nu</div></div><div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-contract-gen')"><div class="li-icon bg-blue">📝</div><div class="li-body"><div class="li-title">Contract Chirie Bulletproof</div><div class="li-desc">Conform Husleieloven — protecție completă</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-detectlimba')"><div class="li-icon bg-orange">🌍</div><div class="li-body"><div class="li-title">Detector Limbă Anunț</div><div class="li-desc">Contact sigur proprietar — traducere instant</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-ghidchiriere')"><div class="li-icon bg-green">📖</div><div class="li-body"><div class="li-title">Ghid Închiriere la Străini</div><div class="li-desc">Contracte cu avocat inclus — pentru proprietari</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-licitatii-pub')"><div class="li-icon bg-blue">🏛️</div><div class="li-body"><div class="li-title">Agregator Licitații Publice (Doffin)</div><div class="li-desc">Filtrare pe regiune, domeniu, valoare</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: MUNCA -->
+    <div class="page" id="page-munca">
+      <div class="section-header"><div><div class="section-title">💼 Muncă & Salariu</div><div class="section-sub">7 servicii disponibile</div></div></div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-contract-check')"><div class="li-icon bg-orange">💼</div><div class="li-body"><div class="li-title">Verificator Contract Muncă</div><div class="li-desc">Analiză AI — salariu, ore, Arbeidsmiljøloven</div></div><div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-bursa')"><div class="li-icon bg-blue">👷</div><div class="li-body"><div class="li-title">Bursa Cereri/Oferte Muncă</div><div class="li-desc">Filtru limbă română — meseriași verificați</div></div><div class="li-action"><span class="li-tag tag-hot">🔥 427 active</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-mester')"><div class="li-icon bg-green">⭐</div><div class="li-body"><div class="li-title">Sistem Recomandări „Mester"</div><div class="li-desc">Recenzii verificate — electricieni, zidari, fontanieri</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-licitatii-const')"><div class="li-icon bg-orange">🏗️</div><div class="li-body"><div class="li-title">Licitații Construcții (Anbud)</div><div class="li-desc">Doar firme cu Org.nr verificat — proiecte reale</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-preturi-mat')"><div class="li-icon bg-blue">📦</div><div class="li-body"><div class="li-title">Monitor Prețuri Materiale</div><div class="li-desc">Obs, Monter, Bauhaus — comparație live</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-diurna')"><div class="li-icon bg-orange">🧮</div><div class="li-body"><div class="li-title">Calculator Diurnă (Statens satser)</div><div class="li-desc">Diurnă zilnică conform tarifelor 2025</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-pensie')"><div class="li-icon bg-green">👴</div><div class="li-body"><div class="li-title">Monitor Pensie & Drepturi NAV</div><div class="li-desc">Puncte pensie, dagpenger, sykepenger — status</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: GRANTURI -->
+    <div class="page" id="page-granturi">
+      <div class="section-header"><div><div class="section-title">💡 Granturi & Finanțare</div><div class="section-sub">5 servicii disponibile</div></div></div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-granturi')"><div class="li-icon bg-green">💡</div><div class="li-body"><div class="li-title">Vânător Granturi Innovasjon Norge</div><div class="li-desc">Potrivire automată cu profilul firmei tale</div></div><div class="li-action"><span class="li-tag tag-hot">🔥 Hot</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-granturi')"><div class="li-icon bg-blue">⚡</div><div class="li-body"><div class="li-title">Granturi Enova (Energie verde)</div><div class="li-desc">Pompe căldură, panouri solare — finanțare stat</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-granturi')"><div class="li-icon bg-orange">🏛️</div><div class="li-body"><div class="li-title">Fond Regional Næringsfond</div><div class="li-desc">Finanțare regională pentru IMM-uri</div></div><div class="li-action"><span class="li-tag tag-pro">Pro</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-deduceri')"><div class="li-icon bg-green">💰</div><div class="li-body"><div class="li-title">Vânător Deduceri Fiscale</div><div class="li-desc">Skattefradrag — transport, unelte, home office</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-marketing')"><div class="li-icon bg-red">🎬</div><div class="li-body"><div class="li-title">Marketing Video AI</div><div class="li-desc">Generare video publicitar pentru clienți noi</div></div><div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: IMIGRARE -->
+    <div class="page" id="page-imigrare">
+      <div class="section-header"><div><div class="section-title">🛂 Imigrare & Documente</div><div class="section-sub">6 servicii disponibile</div></div></div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-udi')"><div class="li-icon bg-blue">📋</div><div class="li-body"><div class="li-title">Asistent Programări UDI/Poliție</div><div class="li-desc">Permis ședere, reînnoire, apostile — ghid complet</div></div><div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-altinn')"><div class="li-icon bg-orange">🌐</div><div class="li-body"><div class="li-title">Traducător Altinn/NAV</div><div class="li-desc">Formulare traduse și explicate pas cu pas în română</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-autocompletare')"><div class="li-icon bg-green">✍️</div><div class="li-body"><div class="li-title">Autocompletare Date Oficiale (D-nr)</div><div class="li-desc">D-nummer, Fødselsnummer — verificare și completare</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-udi')"><div class="li-icon bg-blue">🛂</div><div class="li-body"><div class="li-title">Status Dosar UDI</div><div class="li-desc">Urmărire aplicație în timp real</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-sanatate')"><div class="li-icon bg-green">🏦</div><div class="li-body"><div class="li-title">Viză Sănătate Financiară</div><div class="li-desc">Raport complet credit / Gjeldsregisteret</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-pensie')"><div class="li-icon bg-orange">👴</div><div class="li-body"><div class="li-title">Monitor Pensie & Drepturi</div><div class="li-desc">Puncte NAV, transferabilitate pensie RO-NO</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGE: COMUNITATE -->
+    <div class="page" id="page-comunitate">
+      <div class="section-header"><div><div class="section-title">🤝 Comunitate</div><div class="section-sub">5 servicii disponibile</div></div></div>
+      <div class="list-items">
+        <div class="list-item" onclick="openModal('modal-bursa')"><div class="li-icon bg-blue">👷</div><div class="li-body"><div class="li-title">Bursa Cereri/Oferte Muncă</div><div class="li-desc">427 anunțuri active — filtru limbă română</div></div><div class="li-action"><span class="li-tag tag-hot">🔥 Hot</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-mester')"><div class="li-icon bg-green">⭐</div><div class="li-body"><div class="li-title">Sistem Recomandări „Mester"</div><div class="li-desc">Recenzii verificate pentru meseriași români</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-harta')"><div class="li-icon bg-red">🗺️</div><div class="li-body"><div class="li-title">Harta Serviciilor Românești</div><div class="li-desc">Magazine, restaurante, servicii românești în Norvegia</div></div><div class="li-action"><span class="li-tag tag-new">Nou</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-bilete')"><div class="li-icon bg-orange">✈️</div><div class="li-body"><div class="li-title">Vânător Bilete Avion</div><div class="li-desc">Oslo ↔ România — alerte oferte zbor</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+        <div class="list-item" onclick="openModal('modal-energie')"><div class="li-icon bg-blue">⚡</div><div class="li-body"><div class="li-title">Monitor Prețuri Energie/Diesel</div><div class="li-desc">Comparație furnizori — cel mai ieftin acum</div></div><div class="li-action"><span class="li-tag tag-free">Gratuit</span><div class="arrow-btn">→</div></div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bn active" onclick="switchPage('home',null,null,this)"><span class="bn-icon">🏠</span>Acasă</button>
+    <button class="bn" onclick="switchPage('contabilitate',null,null,this)"><span class="bn-icon">🧾</span>Taxe</button>
+    <button class="bn" onclick="switchPage('legal',null,null,this)"><span class="bn-icon">⚖️</span>Legal</button>
+    <button class="bn" onclick="switchPage('munca',null,null,this)"><span class="bn-icon">💼</span>Muncă</button>
+    <button class="bn" onclick="switchPage('comunitate',null,null,this)"><span class="bn-icon">🤝</span>Mai mult</button>
+  </div>
+</nav>
+
+<!-- ══════════════════ MODALS ══════════════════ -->
+
+<!-- LOGIN -->
+<div class="modal-overlay" id="modal-login"><div class="modal">
+  <div class="modal-header"><h2>Intră în contul tău</h2><button class="modal-close" onclick="closeModal('modal-login')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Email sau telefon</label><input class="form-input" type="email" placeholder="email@exemplu.com"></div>
+      <div><label class="form-label">Parolă</label><input class="form-input" type="password" placeholder="••••••••"></div>
+      <button class="btn-modal" onclick="showResult('res-login','✅ Bun venit! Contul tău este activ.','green')">Intră în cont</button>
+      <div class="modal-result" id="res-login"></div>
+      <div style="text-align:center;font-size:13px;color:var(--gray-400)">— sau —</div>
+      <button class="btn-modal secondary" onclick="showResult('res-login','✅ Redirecționat către BankID...','green')">🔐 Autentificare cu BankID</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- REGISTER -->
+<div class="modal-overlay" id="modal-register"><div class="modal">
+  <div class="modal-header"><h2>Creează cont NordRom</h2><button class="modal-close" onclick="closeModal('modal-register')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">Prenume</label><input class="form-input" type="text" placeholder="Ion"></div>
+        <div><label class="form-label">Nume</label><input class="form-input" type="text" placeholder="Popescu"></div>
+      </div>
+      <div><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@exemplu.com"></div>
+      <div><label class="form-label">Telefon (Norvegia)</label><input class="form-input" type="tel" placeholder="+47 XXX XX XXX"></div>
+      <div><label class="form-label">Tip cont</label>
+        <select class="form-select"><option>Persoană fizică</option><option>Firmă (ENK)</option><option>Firmă (AS)</option></select>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-reg','✅ Cont creat! Verifică emailul pentru confirmare.','green')">Creează cont gratuit</button>
+      <div class="modal-result" id="res-reg"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- SOS -->
+<div class="modal-overlay" id="modal-sos"><div class="modal">
+  <div class="modal-header"><h2>🆘 Urgență Juridică — SOS</h2><button class="modal-close" onclick="closeModal('modal-sos')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Descrie situația de urgență. Un avocat partener te va contacta în mai puțin de 2 ore.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Tipul urgenței</label>
+        <select class="form-select"><option>Concediere ilegală</option><option>Evacuare forțată</option><option>Accident la muncă</option><option>Neachitarea salariului</option><option>Conflict cu angajatorul</option><option>Altele</option></select>
+      </div>
+      <div><label class="form-label">Descrie situația</label><textarea class="form-input" rows="4" placeholder="Explică ce s-a întâmplat..."></textarea></div>
+      <div><label class="form-label">Telefon de contact</label><input class="form-input" type="tel" placeholder="+47 XXX XX XXX"></div>
+      <button class="btn-modal" style="background:var(--red)" onclick="showResult('res-sos','🔴 URGENT ÎNREGISTRAT! Avocatul te va suna în maxim 2 ore. Referință: SOS-2025-'+Math.floor(Math.random()*9000+1000),'red')">🆘 Trimite SOS Acum</button>
+      <div class="modal-result" id="res-sos"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ORG CHECK -->
+<div class="modal-overlay" id="modal-orgcheck"><div class="modal">
+  <div class="modal-header"><h2>🛡️ Verificare Org.nr Furnizor</h2><button class="modal-close" onclick="closeModal('modal-orgcheck')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Verificăm în timp real în Brreg.no — statut MVA, bonitate, reprezentanți legali și eventuale restanțe fiscale.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Număr organizație (Org.nr)</label><input class="form-input" id="orgnr-input" type="text" placeholder="XXX XXX XXX" maxlength="11"></div>
+      <button class="btn-modal" onclick="checkOrg()">🔍 Verifică acum</button>
+      <div class="modal-result" id="res-org"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- FACTURA -->
+<div class="modal-overlay" id="modal-factura"><div class="modal">
+  <div class="modal-header"><h2>📄 Generator Factură KID/MVA</h2><button class="modal-close" onclick="closeModal('modal-factura')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Client (Org.nr sau nume)</label><input class="form-input" type="text" placeholder="Firma AS / 123 456 789"></div>
+      <div class="form-row">
+        <div><label class="form-label">Sumă (NOK ex. MVA)</label><input class="form-input" type="number" placeholder="5000" id="fact-suma"></div>
+        <div><label class="form-label">MVA %</label><select class="form-select" id="fact-mva"><option value="25">25%</option><option value="15">15%</option><option value="12">12%</option><option value="0">0%</option></select></div>
+      </div>
+      <div><label class="form-label">Descriere serviciu</label><input class="form-input" type="text" placeholder="Lucrări construcții, Nordhagen 12"></div>
+      <div><label class="form-label">Scadență</label><input class="form-input" type="date"></div>
+      <button class="btn-modal" onclick="genFactura()">📄 Generează Factură</button>
+      <div class="modal-result" id="res-fact"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- MVA -->
+<div class="modal-overlay" id="modal-mva"><div class="modal">
+  <div class="modal-header"><h2>📊 Declarație MVA</h2><button class="modal-close" onclick="closeModal('modal-mva')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Calculăm și trimitem declarația ta MVA direct în Altinn. Termenul pentru Q1 2025: <strong>10 aprilie 2025.</strong></p>
+    <div class="info-row"><span class="info-icon">📥</span><div class="info-text"><h4>MVA Încasat (Utgående)</h4><p>Din facturi emise clienților tăi</p></div></div>
+    <div class="info-row"><span class="info-icon">📤</span><div class="info-text"><h4>MVA Plătit (Inngående)</h4><p>Din cheltuielile firmei tale — se deduce</p></div></div>
+    <div class="info-row"><span class="info-icon">💳</span><div class="info-text"><h4>De Plătit la Skatteetaten</h4><p>Diferența = ce trimiți tu</p></div></div>
+    <div class="modal-form" style="margin-top:16px">
+      <div class="form-row">
+        <div><label class="form-label">Încasat (NOK)</label><input class="form-input" type="number" placeholder="85000" id="mva-in"></div>
+        <div><label class="form-label">Plătit (NOK)</label><input class="form-input" type="number" placeholder="12000" id="mva-out"></div>
+      </div>
+      <button class="btn-modal" onclick="calcMVA()">Calculează & Trimite în Altinn</button>
+      <div class="modal-result" id="res-mva"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- DIURNA -->
+<div class="modal-overlay" id="modal-diurna"><div class="modal">
+  <div class="modal-header"><h2>🧮 Calculator Diurnă</h2><button class="modal-close" onclick="closeModal('modal-diurna')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Tarife Statens satser 2025 — diurnă zilnică pentru deplasări în Norvegia.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Tip deplasare</label>
+        <select class="form-select" id="diurna-tip">
+          <option value="727">Noapte hotelă cu mic dejun (727 NOK/zi)</option>
+          <option value="617">Fără mic dejun (617 NOK/zi)</option>
+          <option value="200">Fără cazare noapte (200 NOK/zi)</option>
+          <option value="667">Internațional — Europa (667 NOK/zi)</option>
+        </select>
+      </div>
+      <div><label class="form-label">Număr zile</label><input class="form-input" type="number" placeholder="5" id="diurna-zile" min="1"></div>
+      <button class="btn-modal" onclick="calcDiurna()">Calculează</button>
+      <div class="modal-result" id="res-diurna"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- CASHFLOW -->
+<div class="modal-overlay" id="modal-cashflow"><div class="modal">
+  <div class="modal-header"><h2>📊 Cash-Flow Predictiv</h2><button class="modal-close" onclick="closeModal('modal-cashflow')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Previzionare 90 zile pe baza veniturilor și cheltuielilor tale recurente.</p>
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">Venituri lunare (NOK)</label><input class="form-input" type="number" placeholder="80000" id="cf-venituri"></div>
+        <div><label class="form-label">Cheltuieli lunare (NOK)</label><input class="form-input" type="number" placeholder="55000" id="cf-chelt"></div>
+      </div>
+      <div><label class="form-label">MVA de plătit trimestrial (NOK)</label><input class="form-input" type="number" placeholder="15000" id="cf-mva"></div>
+      <button class="btn-modal" onclick="calcCashflow()">🔮 Calculează previziunea</button>
+      <div class="modal-result" id="res-cf"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ORACLE -->
+<div class="modal-overlay" id="modal-oracle"><div class="modal">
+  <div class="modal-header"><h2>🧠 Oracle AI — Expert Legi Norvegiene</h2><button class="modal-close" onclick="closeModal('modal-oracle')">✕</button></div>
+  <div class="modal-body">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-msg bot">👋 Bună ziua! Sunt Oracle, expertul tău în legislația norvegiană. Pot răspunde în română la întrebări despre Arbeidsmiljøloven, Husleieloven, Skatteloven, drepturi NAV și multe altele. Ce dorești să știi?</div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" type="text" placeholder="Pune o întrebare despre legile norvegiene..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- CONTRACT CHECK -->
+<div class="modal-overlay" id="modal-contract-check"><div class="modal">
+  <div class="modal-header"><h2>💼 Verificator Contract Muncă</h2><button class="modal-close" onclick="closeModal('modal-contract-check')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">Salariu brut (NOK/lună)</label><input class="form-input" type="number" placeholder="35000" id="cc-salariu"></div>
+        <div><label class="form-label">Ore/săptămână</label><input class="form-input" type="number" placeholder="37.5" id="cc-ore"></div>
+      </div>
+      <div><label class="form-label">Zile concediu plătit/an</label><input class="form-input" type="number" placeholder="25" id="cc-concediu"></div>
+      <div><label class="form-label">Industrie</label>
+        <select class="form-select" id="cc-industrie">
+          <option value="650000">Construcții</option><option value="520000">HoReCa</option><option value="600000">Transport</option><option value="700000">IT</option><option value="480000">Curățenie</option>
+        </select>
+      </div>
+      <button class="btn-modal" onclick="checkContract()">🔍 Analizează contractul</button>
+      <div class="modal-result" id="res-cc"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- CONTRACT GEN -->
+<div class="modal-overlay" id="modal-contract-gen"><div class="modal">
+  <div class="modal-header"><h2>📝 Generator Contracte</h2><button class="modal-close" onclick="closeModal('modal-contract-gen')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Tip contract</label>
+        <select class="form-select"><option>Contract muncă — Norvegia</option><option>Contract servicii (B2B)</option><option>Contract chirie (Husleieloven)</option><option>Contract subânchiriere</option><option>Contract antrepriză construcții</option></select>
+      </div>
+      <div><label class="form-label">Nume angajat / chiriaș</label><input class="form-input" type="text" placeholder="Ion Popescu"></div>
+      <div class="form-row">
+        <div><label class="form-label">Data start</label><input class="form-input" type="date"></div>
+        <div><label class="form-label">Durată</label><select class="form-select"><option>Nedeterminată</option><option>6 luni</option><option>1 an</option><option>2 ani</option></select></div>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-cgen','✅ Contractul a fost generat! Descarcă PDF-ul și semnează cu BankID.','green')">📄 Generează Contract PDF</button>
+      <div class="modal-result" id="res-cgen"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- INKASSO -->
+<div class="modal-overlay" id="modal-inkasso"><div class="modal">
+  <div class="modal-header"><h2>📬 Inkasso Automat</h2><button class="modal-close" onclick="closeModal('modal-inkasso')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Trimitere automată: Purring (14 zile) → Inkasso (30 zile) → Namsfogden. Conform Inkassoloven.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Sumă restantă (NOK)</label><input class="form-input" type="number" placeholder="15000" id="ink-suma"></div>
+      <div><label class="form-label">Client debitor (Org.nr sau nume)</label><input class="form-input" type="text" placeholder="Firma SA / Ion Popescu"></div>
+      <div><label class="form-label">Data facturii originale</label><input class="form-input" type="date"></div>
+      <button class="btn-modal" onclick="showResult('res-ink','✅ Procedura Inkasso inițiată! Purring va fi trimis în 24 ore. Taxa de inkasso (400 NOK) se adaugă automat debitorului.','green')">🚀 Inițiază procedura</button>
+      <div class="modal-result" id="res-ink"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- CHIRIE -->
+<div class="modal-overlay" id="modal-chirie"><div class="modal">
+  <div class="modal-header"><h2>🔔 Alertă Chirii FINN/Hybel</h2><button class="modal-close" onclick="closeModal('modal-chirie')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Oraș / Zonă</label>
+        <select class="form-select"><option>Oslo</option><option>Bergen</option><option>Stavanger</option><option>Trondheim</option><option>Kristiansand</option><option>Drammen</option></select>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Buget max (NOK/lună)</label><input class="form-input" type="number" placeholder="12000"></div>
+        <div><label class="form-label">Camere min.</label><select class="form-select"><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+      </div>
+      <div><label class="form-label">Notificare via</label>
+        <select class="form-select"><option>SMS + Email</option><option>Doar SMS</option><option>Doar Email</option></select>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-chirie','✅ Alertă activată! Vei fi notificat instant când apare un anunț nou care corespunde criteriilor tale.','green')">🔔 Activează alerta</button>
+      <div class="modal-result" id="res-chirie"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- GRANTURI -->
+<div class="modal-overlay" id="modal-granturi"><div class="modal">
+  <div class="modal-header"><h2>💡 Vânător Granturi</h2><button class="modal-close" onclick="closeModal('modal-granturi')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Completează profilul firmei și îți găsim granturile potrivite din Innovasjon Norge, Enova, Næringsfond.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Domeniu firmă</label>
+        <select class="form-select"><option>Construcții / Bygg</option><option>Transport</option><option>IT / Tech</option><option>HoReCa</option><option>Energie verde</option><option>Agricultură</option><option>Comerț</option></select>
+      </div>
+      <div><label class="form-label">Județul / Fylke</label>
+        <select class="form-select"><option>Oslo</option><option>Viken</option><option>Vestland</option><option>Rogaland</option><option>Trøndelag</option></select>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Cifră afaceri (NOK/an)</label><input class="form-input" type="number" placeholder="2000000"></div>
+        <div><label class="form-label">Angajați</label><input class="form-input" type="number" placeholder="3"></div>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-grant','✅ Am găsit 4 granturi compatibile! Total disponibil: până la 850.000 NOK. Contactează-ne pentru asistență la aplicare.','green')">🔍 Caută granturi potrivite</button>
+      <div class="modal-result" id="res-grant"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- BUY vs RENT -->
+<div class="modal-overlay" id="modal-buyrent"><div class="modal">
+  <div class="modal-header"><h2>⚖️ Cumpărare vs. Chirie</h2><button class="modal-close" onclick="closeModal('modal-buyrent')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">Preț proprietate (NOK)</label><input class="form-input" type="number" placeholder="3500000" id="br-pret"></div>
+        <div><label class="form-label">Avans % (min 15%)</label><input class="form-input" type="number" placeholder="20" id="br-avans"></div>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Chirie alternativă (NOK/lună)</label><input class="form-input" type="number" placeholder="12000" id="br-chirie"></div>
+        <div><label class="form-label">Ani analiză</label><input class="form-input" type="number" placeholder="10" id="br-ani"></div>
+      </div>
+      <button class="btn-modal" onclick="calcBuyRent()">📊 Analizează</button>
+      <div class="modal-result" id="res-br"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- DOKUMENTAVGIFT -->
+<div class="modal-overlay" id="modal-dokumentavgift"><div class="modal">
+  <div class="modal-header"><h2>🏷️ Calculator Taxe Mutare</h2><button class="modal-close" onclick="closeModal('modal-dokumentavgift')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Calculăm Dokumentavgift (2.5%) + Tinglysningsgebyr + eventuale alte costuri la achiziție proprietate.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Prețul proprietății (NOK)</label><input class="form-input" type="number" placeholder="3000000" id="dok-pret"></div>
+      <div><label class="form-label">Tip proprietate</label>
+        <select class="form-select" id="dok-tip"><option value="selveier">Selveier (casă / apartament direct)</option><option value="andel">Andel / Aksje (fără Dokumentavgift)</option></select>
+      </div>
+      <button class="btn-modal" onclick="calcDok()">Calculează taxele</button>
+      <div class="modal-result" id="res-dok"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ORACLE / ALTINN -->
+<div class="modal-overlay" id="modal-altinn"><div class="modal">
+  <div class="modal-header"><h2>🌐 Traducător Altinn/NAV</h2><button class="modal-close" onclick="closeModal('modal-altinn')">✕</button></div>
+  <div class="modal-body">
+    <div class="info-row"><span class="info-icon">📋</span><div class="info-text"><h4>A-meldingen (lunar)</h4><p>Raportare angajați — salarii, ore, tipuri contract. Scadență: a 5-a zi a lunii.</p></div></div>
+    <div class="info-row"><span class="info-icon">📊</span><div class="info-text"><h4>MVA-melding (trimestrial)</h4><p>Declarație taxă pe valoare adăugată. Termin: 10 ale lunii după trimestru.</p></div></div>
+    <div class="info-row"><span class="info-icon">🏦</span><div class="info-text"><h4>Skattemelding (anual)</h4><p>Declarație venituri personale sau firmă. April-mai în fiecare an.</p></div></div>
+    <div class="info-row"><span class="info-icon">💊</span><div class="info-text"><h4>Sykepenger (NAV)</h4><p>Indemnizație boală — angajatorul plătește primele 16 zile, NAV preia după.</p></div></div>
+    <div class="modal-form" style="margin-top:16px">
+      <div><label class="form-label">Caută formular specific</label><input class="form-input" type="text" placeholder="ex: RF-0002, skattekort, a-melding..."></div>
+      <button class="btn-modal" onclick="showResult('res-altinn','📖 Ghid complet deschis! Formularul tău este RF-0002 — Cerere restituire MVA. Îl completăm împreună.','green')">Caută & Explică</button>
+      <div class="modal-result" id="res-altinn"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- UDI -->
+<div class="modal-overlay" id="modal-udi"><div class="modal">
+  <div class="modal-header"><h2>🛂 Asistent UDI / Poliție Immigrasjon</h2><button class="modal-close" onclick="closeModal('modal-udi')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Ghid complet pentru permis ședere, reînnoire și statut dosar.</p>
+    <div class="info-row"><span class="info-icon">🇪🇺</span><div class="info-text"><h4>Cetățeni EU/EEA (inclus România)</h4><p>Drept de ședere direct prin Serviciul de Imigrare. Înregistrare dacă stai &gt;3 luni la politia.no</p></div></div>
+    <div class="info-row"><span class="info-icon">📋</span><div class="info-text"><h4>Înregistrare EU-borger</h4><p>Online la politiet.no — necesari: pașaport, contract muncă sau dovadă activitate</p></div></div>
+    <div class="info-row"><span class="info-icon">⏰</span><div class="info-text"><h4>Timp procesare</h4><p>Confirmare înregistrare: 1-4 săptămâni. Carte identitate norvegiană: 2-3 luni.</p></div></div>
+    <div class="modal-form" style="margin-top:16px">
+      <div><label class="form-label">Ce dorești să faci?</label>
+        <select class="form-select"><option>Prima înregistrare EU-borger</option><option>Reînnoire permis ședere</option><option>Verificare status dosar UDI</option><option>Carte identitate norvegiană</option></select>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-udi','📋 Ghid personalizat generat! Vei primi pe email lista documentelor necesare și linkul direct de programare online.','green')">📩 Primește ghidul personalizat</button>
+      <div class="modal-result" id="res-udi"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- BURSA -->
+<div class="modal-overlay" id="modal-bursa"><div class="modal">
+  <div class="modal-header"><h2>👷 Bursa Cereri/Oferte Muncă</h2><button class="modal-close" onclick="closeModal('modal-bursa')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Eu sunt</label>
+        <select class="form-select"><option>Meseriaș — caut lucru</option><option>Firmă — caut angajați/subcontractori</option></select>
+      </div>
+      <div><label class="form-label">Meserie / Specializare</label>
+        <select class="form-select"><option>Electrician</option><option>Instalator / Fontanar</option><option>Zidar / Tencuitor</option><option>Faianțar / Parchetar</option><option>Tâmplar</option><option>Zugrăvit / Vopsitor</option><option>Șofer / Transport</option><option>Curățenie</option></select>
+      </div>
+      <div><label class="form-label">Zona preferată</label>
+        <select class="form-select"><option>Oslo + 50km</option><option>Bergen</option><option>Stavanger</option><option>Trondheim</option><option>Toată Norvegia</option></select>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-bursa','✅ Profil publicat! 23 de oferte compatibile au fost găsite. Ai primit 3 contacte noi.','green')">🚀 Publică profilul meu</button>
+      <div class="modal-result" id="res-bursa"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- SANATATE FINANCIARA -->
+<div class="modal-overlay" id="modal-sanatate"><div class="modal">
+  <div class="modal-header"><h2>🏦 Viză Sănătate Financiară</h2><button class="modal-close" onclick="closeModal('modal-sanatate')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Generăm un raport complet al situației tale financiare, util la aplicarea pentru credit ipotecar.</p>
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">Venit anual brut (NOK)</label><input class="form-input" type="number" placeholder="700000" id="san-venit"></div>
+        <div><label class="form-label">Datorii totale (NOK)</label><input class="form-input" type="number" placeholder="150000" id="san-datorii"></div>
+      </div>
+      <div><label class="form-label">Economii disponibile (NOK)</label><input class="form-input" type="number" placeholder="400000" id="san-economii"></div>
+      <button class="btn-modal" onclick="calcSanatate()">📊 Generează raportul</button>
+      <div class="modal-result" id="res-san"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- PENSIE -->
+<div class="modal-overlay" id="modal-pensie"><div class="modal">
+  <div class="modal-header"><h2>👴 Monitor Pensie & Drepturi NAV</h2><button class="modal-close" onclick="closeModal('modal-pensie')">✕</button></div>
+  <div class="modal-body">
+    <div class="info-row"><span class="info-icon">📊</span><div class="info-text"><h4>Pensie de baza (Alderspensjon)</h4><p>Se acumulează din fiecare an de muncă în Norvegia. Verifică la norskpensjon.no</p></div></div>
+    <div class="info-row"><span class="info-icon">🤝</span><div class="info-text"><h4>Pensie ocupațională (OTP)</h4><p>Angajatorul obligat să contribuie min. 2% din salariu. Verifică în contractul de muncă.</p></div></div>
+    <div class="info-row"><span class="info-icon">🇷🇴🇳🇴</span><div class="info-text"><h4>Acord pensie România-Norvegia</h4><p>Perioadele lucrate în ambele țări se cumulează pentru eligibilitate pensie.</p></div></div>
+    <div class="info-row"><span class="info-icon">💊</span><div class="info-text"><h4>Sykepenger & Dagpenger</h4><p>Dreptul la șomaj: 52 săptămâni dacă ai lucrat min. 50% timp complet ultimul an.</p></div></div>
+    <div class="modal-form" style="margin-top:16px">
+      <div><label class="form-label">Ani lucrați în Norvegia</label><input class="form-input" type="number" placeholder="8" id="pen-ani"></div>
+      <div><label class="form-label">Salariu mediu anual (NOK)</label><input class="form-input" type="number" placeholder="550000" id="pen-sal"></div>
+      <button class="btn-modal" onclick="calcPensie()">Estimează pensia mea</button>
+      <div class="modal-result" id="res-pen"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- MESTER -->
+<div class="modal-overlay" id="modal-mester"><div class="modal">
+  <div class="modal-header"><h2>⭐ Sistem Recomandări „Mester"</h2><button class="modal-close" onclick="closeModal('modal-mester')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Găsești sau listezi meseriași români verificați în Norvegia — recenzii reale, Org.nr verificat.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Caută meserie</label>
+        <select class="form-select"><option>Electrician</option><option>Instalator</option><option>Zidar</option><option>Faianțar</option><option>Zugrăvit</option><option>Tâmplar</option><option>Curățenie</option></select>
+      </div>
+      <div><label class="form-label">Zonă</label>
+        <select class="form-select"><option>Oslo</option><option>Bergen</option><option>Stavanger</option><option>Trondheim</option><option>Drammen</option></select>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-mester','⭐ Am găsit 8 meseriași verificați în zona ta! Top: Ion Electrician — 4.9★ (47 recenzii), 15 ani experiență, Org.nr: 923 456 789 ✅','green')">🔍 Caută acum</button>
+      <div class="modal-result" id="res-mester"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- HARTA -->
+<div class="modal-overlay" id="modal-harta"><div class="modal">
+  <div class="modal-header"><h2>🗺️ Harta Serviciilor Românești</h2><button class="modal-close" onclick="closeModal('modal-harta')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Magazine, restaurante, saloane, contabili și avocați români în Norvegia.</p>
+    <div style="background:var(--gray-50);border-radius:var(--radius-lg);height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;border:1px solid var(--gray-200);font-size:40px">🗺️</div>
+    <div class="info-row"><span class="info-icon">🛒</span><div class="info-text"><h4>Magazine românești</h4><p>23 locații în Oslo, Bergen, Stavanger</p></div></div>
+    <div class="info-row"><span class="info-icon">🍽️</span><div class="info-text"><h4>Restaurante cu specific românesc</h4><p>8 restaurante listate și recenzate</p></div></div>
+    <div class="info-row"><span class="info-icon">💇</span><div class="info-text"><h4>Saloane & servicii personale</h4><p>Coafor, manichiură, masaj — 15 listări</p></div></div>
+    <button class="btn-modal" onclick="showResult('res-harta','✅ Harta completă a fost deschisă! 46 de servicii românești listate în toată Norvegia.','green')">Deschide harta completă</button>
+    <div class="modal-result" id="res-harta"></div>
+  </div>
+</div></div>
+
+<!-- BILETE -->
+<div class="modal-overlay" id="modal-bilete"><div class="modal">
+  <div class="modal-header"><h2>✈️ Vânător Bilete Avion</h2><button class="modal-close" onclick="closeModal('modal-bilete')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">De la</label>
+          <select class="form-select"><option>Oslo (OSL)</option><option>Bergen (BGO)</option><option>Stavanger (SVG)</option><option>Trondheim (TRD)</option></select>
+        </div>
+        <div><label class="form-label">Destinație</label>
+          <select class="form-select"><option>București (OTP/BBU)</option><option>Cluj (CLJ)</option><option>Timișoara (TSR)</option><option>Iași (IAS)</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Data plecare</label><input class="form-input" type="date"></div>
+        <div><label class="form-label">Retur</label><input class="form-input" type="date"></div>
+      </div>
+      <div><label class="form-label">Preț max alertă (NOK)</label><input class="form-input" type="number" placeholder="1500"></div>
+      <button class="btn-modal" onclick="showResult('res-bilete','🛫 Alertă activată! Cel mai ieftin zbor acum: Oslo → București cu Widerøe + Wizz Air — 1.240 NOK (dus-întors). Te alertăm dacă scade!','green')">🔔 Activează alerta de preț</button>
+      <div class="modal-result" id="res-bilete"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ENERGIE -->
+<div class="modal-overlay" id="modal-energie"><div class="modal">
+  <div class="modal-header"><h2>⚡ Monitor Prețuri Energie / Diesel</h2><button class="modal-close" onclick="closeModal('modal-energie')">✕</button></div>
+  <div class="modal-body">
+    <div class="info-row"><span class="info-icon">⚡</span><div class="info-text"><h4>Prețul curentului azi (NO1 — Oslo)</h4><p style="font-size:20px;font-weight:800;color:var(--green)">0.89 NOK/kWh <span style="font-size:13px;color:var(--gray-400)">incl. MVA</span></p></div></div>
+    <div class="info-row"><span class="info-icon">⛽</span><div class="info-text"><h4>Diesel mediu național</h4><p style="font-size:20px;font-weight:800;color:var(--orange)">18.45 NOK/L <span style="font-size:13px;color:var(--gray-400)">mediu național</span></p></div></div>
+    <div class="info-row"><span class="info-icon">🏠</span><div class="info-text"><h4>Cel mai ieftin furnizor curent</h4><p>Tibber — variabil — 0.71 NOK/kWh (fără abonament)</p></div></div>
+    <div class="modal-form" style="margin-top:16px">
+      <div><label class="form-label">Consum lunar (kWh)</label><input class="form-input" type="number" placeholder="1200" id="en-kwh"></div>
+      <button class="btn-modal" onclick="calcEnergie()">💡 Calculează factura estimată</button>
+      <div class="modal-result" id="res-en"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- DEDUCERI -->
+<div class="modal-overlay" id="modal-deduceri"><div class="modal">
+  <div class="modal-header"><h2>💰 Vânător Deduceri Fiscale</h2><button class="modal-close" onclick="closeModal('modal-deduceri')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Selectează cheltuielile tale — calculăm cât primești înapoi de la Skatteetaten.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Transport domiciliu — muncă (km/zi)</label><input class="form-input" type="number" placeholder="45" id="ded-km"></div>
+      <div><label class="form-label">Unelte / Echipament muncă (NOK/an)</label><input class="form-input" type="number" placeholder="8000" id="ded-unelte"></div>
+      <div><label class="form-label">Home office (luni/an)</label><input class="form-input" type="number" placeholder="4" id="ded-homeoffice"></div>
+      <button class="btn-modal" onclick="calcDeduceri()">💰 Calculează restituirea</button>
+      <div class="modal-result" id="res-ded"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- SEMAFOR TAXE -->
+<div class="modal-overlay" id="modal-semafor"><div class="modal">
+  <div class="modal-header"><h2>🚦 Semaforul Taxelor — Evitare Baksmell</h2><button class="modal-close" onclick="closeModal('modal-semafor')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">„Baksmell" = surpriza neplăcută de la Skatteetaten. O evităm calculând anticipat.</p>
+    <div class="modal-form">
+      <div class="form-row">
+        <div><label class="form-label">Venit total an curent (NOK)</label><input class="form-input" type="number" placeholder="650000" id="sem-venit"></div>
+        <div><label class="form-label">Impozit reținut (Forskuddstrekk)</label><input class="form-input" type="number" placeholder="140000" id="sem-platit"></div>
+      </div>
+      <button class="btn-modal" onclick="calcSemafor()">🚦 Verifică situația</button>
+      <div class="modal-result" id="res-sem"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- HOBBY vs BUSINESS -->
+<div class="modal-overlay" id="modal-hobby"><div class="modal">
+  <div class="modal-header"><h2>🏷️ Test Hobby vs. Business</h2><button class="modal-close" onclick="closeModal('modal-hobby')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Când activitatea ta devine obligatoriu de declarat și când trebuie să înregistrezi firmă.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Venit anual din activitate (NOK)</label><input class="form-input" type="number" placeholder="45000" id="hb-venit"></div>
+      <div><label class="form-label">Natura activității</label>
+        <select class="form-select" id="hb-tip"><option value="service">Servicii (meșterit, curățenie, reparații)</option><option value="vanzare">Vânzare produse</option><option value="craft">Artizanat / Hobby craft</option><option value="inchiriere">Închiriere cameră</option></select>
+      </div>
+      <button class="btn-modal" onclick="testHobby()">🔍 Testează situația mea</button>
+      <div class="modal-result" id="res-hb"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- CONSULTATIE -->
+<div class="modal-overlay" id="modal-consultatie"><div class="modal">
+  <div class="modal-header"><h2>📹 Consultații Video — Booking Instant</h2><button class="modal-close" onclick="closeModal('modal-consultatie')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Tip consultant</label>
+        <select class="form-select"><option>Avocat (890 NOK/oră)</option><option>Contabil (750 NOK/oră)</option><option>Consultant fiscal (680 NOK/oră)</option><option>Specialist imigrare (720 NOK/oră)</option></select>
+      </div>
+      <div><label class="form-label">Subiect consultație</label><input class="form-input" type="text" placeholder="ex: Contract muncă, declarație fiscală..."></div>
+      <div class="form-row">
+        <div><label class="form-label">Data preferată</label><input class="form-input" type="date"></div>
+        <div><label class="form-label">Ora</label>
+          <select class="form-select"><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select>
+        </div>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-cons','✅ Programare confirmată! Vei primi link video pe email cu 30 min înainte. Plata: card sau Vipps la finalul consultației.','green')">📅 Confirmă programarea</button>
+      <div class="modal-result" id="res-cons"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- RECLAMATII -->
+<div class="modal-overlay" id="modal-reclamatii"><div class="modal">
+  <div class="modal-header"><h2>📂 Dosar Digital Reclamație</h2><button class="modal-close" onclick="closeModal('modal-reclamatii')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Organizăm dovezile și corespondența ta într-un dosar structurat, gata de trimis avocatului sau instanței.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Tipul disputei</label>
+        <select class="form-select"><option>Angajator — neplată salariu</option><option>Proprietar — returnare depozit</option><option>Furnizor — lucrare defectuoasă</option><option>Accident la locul de muncă</option><option>Discriminare</option></select>
+      </div>
+      <div><label class="form-label">Descrie situația pe scurt</label><textarea class="form-input" rows="3" placeholder="Ce s-a întâmplat și când..."></textarea></div>
+      <div><label class="form-label">Documente disponibile</label>
+        <select class="form-select"><option>Contract + mesaje</option><option>Fotografii + martori</option><option>Facturi + chitanțe</option><option>Email-uri + SMS-uri</option></select>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-recl','✅ Dosar creat! ID: REC-2025-'+Math.floor(Math.random()*9000+1000)+'. Poți acum încărca documentele și avocatul va primi accesul.','green')">📁 Creează dosarul</button>
+      <div class="modal-result" id="res-recl"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- PRETURI MATERIALE -->
+<div class="modal-overlay" id="modal-preturi-mat"><div class="modal">
+  <div class="modal-header"><h2>📦 Monitor Prețuri Materiale</h2><button class="modal-close" onclick="closeModal('modal-preturi-mat')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Comparăm prețurile din Obs Bygg, Monter, Bauhaus, XL Bygg în timp real.</p>
+    <div class="info-row"><span class="info-icon">🧱</span><div class="info-text"><h4>Cărămidă / Murstein</h4><p>Obs: 8.90 NOK/buc · Bauhaus: 9.20 · XL: 8.75 ✅ Cel mai ieftin</p></div></div>
+    <div class="info-row"><span class="info-icon">🪣</span><div class="info-text"><h4>Ciment 25kg / Portland</h4><p>Obs: 89 NOK · Monter: 94 · Bauhaus: 91</p></div></div>
+    <div class="info-row"><span class="info-icon">🔩</span><div class="info-text"><h4>Gips-carton 1200x2700</h4><p>XL Bygg: 145 NOK ✅ · Obs: 162 · Monter: 158</p></div></div>
+    <div class="modal-form" style="margin-top:16px">
+      <div><label class="form-label">Caută material specific</label><input class="form-input" type="text" placeholder="ex: OSB, izolație, rigips, cabluri..."></div>
+      <button class="btn-modal" onclick="showResult('res-mat','✅ Am găsit 6 prețuri pentru materialul căutat. Cel mai ieftin este Obs Bygg — economisești ~340 NOK față de Bauhaus.','green')">🔍 Compară prețuri</button>
+      <div class="modal-result" id="res-mat"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- LICITATII CONSTRUCTII -->
+<div class="modal-overlay" id="modal-licitatii-const"><div class="modal">
+  <div class="modal-header"><h2>🏗️ Licitații Construcții (Anbud)</h2><button class="modal-close" onclick="closeModal('modal-licitatii-const')">✕</button></div>
+  <div class="modal-body">
+    <div class="modal-form">
+      <div><label class="form-label">Specialitate</label>
+        <select class="form-select"><option>Instalații sanitare</option><option>Instalații electrice</option><option>Zidărie / Betoane</option><option>Finisaje interioare</option><option>Acoperișuri</option><option>General antreprenor</option></select>
+      </div>
+      <div><label class="form-label">Zona preferată</label>
+        <select class="form-select"><option>Oslo + Viken</option><option>Vestland</option><option>Rogaland</option><option>Trøndelag</option><option>Toată Norvegia</option></select>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Valoare min (NOK)</label><input class="form-input" type="number" placeholder="50000"></div>
+        <div><label class="form-label">Valoare max (NOK)</label><input class="form-input" type="number" placeholder="2000000"></div>
+      </div>
+      <button class="btn-modal" onclick="showResult('res-lic','✅ Am găsit 12 licitații active în zona și specialitatea ta. Cea mai valoroasă: Renovare bloc Oslo 2.1M NOK — termen ofertă: 15 zile.','green')">🔍 Caută licitații</button>
+      <div class="modal-result" id="res-lic"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- LICITATII PUBLICE -->
+<div class="modal-overlay" id="modal-licitatii-pub"><div class="modal">
+  <div class="modal-header"><h2>🏛️ Licitații Publice Doffin</h2><button class="modal-close" onclick="closeModal('modal-licitatii-pub')">✕</button></div>
+  <div class="modal-body">
+    <p class="modal-desc">Agregăm toate licitațiile publice din Doffin.no — primăriile, spitalele, școlile.</p>
+    <div class="modal-form">
+      <div><label class="form-label">Domeniu CPV</label>
+        <select class="form-select"><option>Servicii construcții</option><option>Curățenie clădiri</option><option>Transport</option><option>IT & Software</option><option>Servicii alimentare</option></select>
+      </div>
+      <div><label class="form-label">Cuvânt cheie</label><input class="form-input" type="text" placeholder="ex: maler, rørlegger, renovering..."></div>
+      <button class="btn-modal" onclick="showResult('res-licpub','✅ Doffin: 34 licitații active. Top: Oslo Kommune — Maler og tapetsering — Valoare: 4.8M NOK. Termen: 22 zile.','green')">🔍 Caută în Doffin</button>
+      <div class="modal-result" id="res-licpub"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ALTELE SIMPLE -->
+<div class="modal-overlay" id="modal-arkiv"><div class="modal"><div class="modal-header"><h2>📁 Arhivare Digitală 5 ani</h2><button class="modal-close" onclick="closeModal('modal-arkiv')">✕</button></div><div class="modal-body"><p class="modal-desc">Stocare securizată conform Bokføringsloven — 5 ani obligatoriu pentru toate documentele contabile.</p><div class="modal-form"><div><label class="form-label">Tip documente</label><select class="form-select"><option>Facturi emise & primite</option><option>Extrase bancare</option><option>Contracte</option><option>Toate documentele firmei</option></select></div><button class="btn-modal" onclick="showResult('res-arkiv','✅ Arhivare activată! Documentele tale sunt stocate criptat cu backup automat zilnic. Acces garantat 5 ani.','green')">📤 Activează arhivarea</button><div class="modal-result" id="res-arkiv"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-triaj"><div class="modal"><div class="modal-header"><h2>🤖 Triaj Automat AI</h2><button class="modal-close" onclick="closeModal('modal-triaj')">✕</button></div><div class="modal-body"><p class="modal-desc">Importăm extrasul de cont CSV din bancă și clasificăm automat toate tranzacțiile pe categorii contabile.</p><div class="modal-form"><div style="background:var(--gray-50);border:2px dashed var(--gray-200);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;font-size:14px;color:var(--gray-400)">📤 Trage fișierul CSV aici sau dă click să alegi</div><button class="btn-modal" style="margin-top:12px" onclick="showResult('res-triaj','✅ Import finalizat! 247 tranzacții clasificate automat. 12 necesită verificare manuală. Precizie: 97.4%','green')">🚀 Importă & Clasifică</button><div class="modal-result" id="res-triaj"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-lonnsopp"><div class="modal"><div class="modal-header"><h2>📋 Calculator Lønnsoppgave</h2><button class="modal-close" onclick="closeModal('modal-lonnsopp')">✕</button></div><div class="modal-body"><p class="modal-desc">Venituri sub 1.000 NOK/an nu se declară. Între 1.000-10.000 NOK — declarare simplificată.</p><div class="modal-form"><div><label class="form-label">Venit total din muncă ocazională (NOK/an)</label><input class="form-input" type="number" placeholder="8500" id="lo-venit"></div><button class="btn-modal" onclick="calcLonnsoppgave()">Verifică obligațiile</button><div class="modal-result" id="res-lo"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-ocazional"><div class="modal"><div class="modal-header"><h2>🔢 Monitor Limită 6.000 NOK</h2><button class="modal-close" onclick="closeModal('modal-ocazional')">✕</button></div><div class="modal-body"><p class="modal-desc">Munca ocazională la un singur angajator poate fi max 6.000 NOK/an fără a fi declarată ca angajat.</p><div class="modal-form"><div><label class="form-label">Câștigat până acum de la acest angajator (NOK)</label><input class="form-input" type="number" placeholder="3200" id="oc-castigat"></div><button class="btn-modal" onclick="calcOcazional()">Verifică limita</button><div class="modal-result" id="res-oc"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-plati"><div class="modal"><div class="modal-header"><h2>💳 Plăți Automate Avtalegiro</h2><button class="modal-close" onclick="closeModal('modal-plati')">✕</button></div><div class="modal-body"><p class="modal-desc">Configurăm plata automată a facturilor recurente prin sistemul Avtalegiro norvegian.</p><div class="modal-form"><div><label class="form-label">Tip factură</label><select class="form-select"><option>Strøm (curent electric)</option><option>Husleie (chirie)</option><option>Forsikring (asigurare)</option><option>Internett / Mobil</option><option>Barnehage (grădiniță)</option></select></div><div><label class="form-label">KID / Referință plată</label><input class="form-input" type="text" placeholder="123456789012"></div><button class="btn-modal" onclick="showResult('res-plati','✅ Avtalegiro configurat! Factura va fi plătită automat în ziua scadenței. Notificare SMS cu 3 zile înainte.','green')">✅ Activează plata automată</button><div class="modal-result" id="res-plati"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-abonamente"><div class="modal"><div class="modal-header"><h2>📱 Management Abonamente</h2><button class="modal-close" onclick="closeModal('modal-abonamente')">✕</button></div><div class="modal-body"><p class="modal-desc">Detectăm abonamentele active din extrasul de cont și calculăm costul total lunar.</p><div class="info-row"><span class="info-icon">📱</span><div class="info-text"><h4>Abonamente detectate (exemplu)</h4><p>Netflix: 179kr · Spotify: 119kr · iCloud: 39kr · Viaplay: 399kr</p></div></div><div class="modal-form" style="margin-top:16px"><button class="btn-modal" onclick="showResult('res-abon','✅ Am detectat 8 abonamente active — total: 1.247 NOK/lună. Posibile economii prin anulare: ~480 NOK/lună.','green')">🔍 Analizează extrasul meu</button><div class="modal-result" id="res-abon"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-autocompletare"><div class="modal"><div class="modal-header"><h2>✍️ Autocompletare Date Oficiale</h2><button class="modal-close" onclick="closeModal('modal-autocompletare')">✕</button></div><div class="modal-body"><p class="modal-desc">Verificare și autocompletare D-nummer, Fødselsnummer, adresă oficială din registrele norvegiene.</p><div class="modal-form"><div><label class="form-label">D-nummer sau Fødselsnummer</label><input class="form-input" type="text" placeholder="DDMMYY XXXXX" id="auto-dnr"></div><button class="btn-modal" onclick="showResult('res-auto','✅ Număr valid! Date precompletate: Popescu Ion — Adresă: Karl Johans gate 1, 0154 Oslo. Aktiv D-nummer confirmat.','green')">✅ Verifică & Autocompletează</button><div class="modal-result" id="res-auto"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-marketing"><div class="modal"><div class="modal-header"><h2>🎬 Marketing Video AI</h2><button class="modal-close" onclick="closeModal('modal-marketing')">✕</button></div><div class="modal-body"><div class="modal-form"><div><label class="form-label">Meseria / Serviciul tău</label><input class="form-input" type="text" placeholder="ex: Instalator autorizat Oslo"></div><div><label class="form-label">Mesaj principal</label><input class="form-input" type="text" placeholder="ex: Rapid, profesional, prețuri corecte"></div><div><label class="form-label">Limbă video</label><select class="form-select"><option>Norvegiană</option><option>Română</option><option>Ambele (bilingual)</option></select></div><button class="btn-modal" onclick="showResult('res-mktg','🎬 Video AI generat! Durată: 30 secunde, format vertical (Instagram/TikTok) + orizontal (Facebook). Gata de descărcat și publicat.','green')">🎬 Generează videoclip</button><div class="modal-result" id="res-mktg"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-termene"><div class="modal"><div class="modal-header"><h2>⏱️ Monitor Termene de Apel</h2><button class="modal-close" onclick="closeModal('modal-termene')">✕</button></div><div class="modal-body"><p class="modal-desc">Monitorizare termene legale pentru contestații, apeluri și răspunsuri oficiale.</p><div class="modal-form"><div><label class="form-label">Tipul termenului</label><select class="form-select"><option>Apel decizie NAV</option><option>Contestație Skatteetaten</option><option>Apel decizie UDI</option><option>Răspuns angajator</option><option>Termen judecată Forliksrådet</option></select></div><div><label class="form-label">Data primirii deciziei</label><input class="form-input" type="date"></div><button class="btn-modal" onclick="showResult('res-term','✅ Termenul calculat! Ai 6 săptămâni de la data deciziei = scadență: 14 aprilie 2025. Alertă SMS activată cu 14, 7 și 2 zile înainte.','green')">⏰ Activează monitorizarea</button><div class="modal-result" id="res-term"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-accident"><div class="modal"><div class="modal-header"><h2>🚨 Draft Accident / Dovezi AI</h2><button class="modal-close" onclick="closeModal('modal-accident')">✕</button></div><div class="modal-body"><div class="modal-form"><div><label class="form-label">Tipul incidentului</label><select class="form-select"><option>Accident la locul de muncă</option><option>Accident rutier în timpul serviciului</option><option>Vătămare corporală</option><option>Daune materiale</option></select></div><div><label class="form-label">Descrie incidentul (date, loc, marturi)</label><textarea class="form-input" rows="4" placeholder="Data: 15 feb 2025. Locul: Byggetomt Grünerløkka..."></textarea></div><button class="btn-modal" onclick="showResult('res-acc','✅ Raport incident generat! Documentul include cronologia, descrierea legală și secțiunile cerute de asigurator/instanță. Descarcă PDF și semnează cu BankID.','green')">📄 Generează raportul oficial</button><div class="modal-result" id="res-acc"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-duediligence"><div class="modal"><div class="modal-header"><h2>🔍 Due Diligence Firmă</h2><button class="modal-close" onclick="closeModal('modal-duediligence')">✕</button></div><div class="modal-body"><div class="modal-form"><div><label class="form-label">Org.nr firmă de verificat</label><input class="form-input" type="text" placeholder="XXX XXX XXX"></div><div><label class="form-label">Tip relație</label><select class="form-select"><option>Potențial client</option><option>Furnizor / Subcontractor</option><option>Partener de afaceri</option><option>Investiție</option></select></div><button class="btn-modal" onclick="showResult('res-dd','📊 Raport Due Diligence generat! Concluzie: RISC MEDIU ⚠️ — Firmă activă 3 ani, fără datorii fiscale, dar proprietar cu 2 firme dizolvate anterior. Recomandare: solicitați garanții suplimentare.','green')">📊 Generează raportul complet</button><div class="modal-result" id="res-dd"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-radar"><div class="modal"><div class="modal-header"><h2>📡 Radar Subânchiriere Legală</h2><button class="modal-close" onclick="closeModal('modal-radar')">✕</button></div><div class="modal-body"><div class="info-row"><span class="info-icon">✅</span><div class="info-text"><h4>Subânchiriere permisă</h4><p>Cu acordul scris al proprietarului și notificare la Husleienemnda</p></div></div><div class="info-row"><span class="info-icon">❌</span><div class="info-text"><h4>Subânchiriere interzisă</h4><p>Fără acordul proprietarului — risc reziliere contract + evacuare</p></div></div><div class="info-row"><span class="info-icon">💰</span><div class="info-text"><h4>Impozitare venit subânchiriere</h4><p>Sub 20.000 NOK/an — scutit. Peste — se declară la Skatteetaten</p></div></div><div class="modal-form" style="margin-top:16px"><button class="btn-modal" onclick="showResult('res-radar','📋 Pachet complet generat: Model cerere acord proprietar + Contract subânchiriere conform Husleieloven + Ghid impozitare venit.','green')">📋 Descarcă pachetul complet</button><div class="modal-result" id="res-radar"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-detectlimba"><div class="modal"><div class="modal-header"><h2>🌍 Detector Limbă & Contact Sigur</h2><button class="modal-close" onclick="closeModal('modal-detectlimba')">✕</button></div><div class="modal-body"><div class="modal-form"><div><label class="form-label">Lipește textul anunțului de chirie</label><textarea class="form-input" rows="4" placeholder="Paste here the FINN.no ad text..."></textarea></div><button class="btn-modal" onclick="showResult('res-limb','🇳🇴 Anunț în norvegiană. Traducere: Apartament 2 camere, 65mp, Oslo vest, 14.500 NOK/lună + strøm. Include parcare. Disponibil 1 mai. Contact: Ring / SMS. ✅ Anunț legitim — nu sunt semnale de fraudă.','green')">🔍 Traduce & Verifică</button><div class="modal-result" id="res-limb"></div></div></div></div></div>
+
+<div class="modal-overlay" id="modal-ghidchiriere"><div class="modal"><div class="modal-header"><h2>📖 Ghid Închiriere la Chiriași Străini</h2><button class="modal-close" onclick="closeModal('modal-ghidchiriere')">✕</button></div><div class="modal-body"><div class="info-row"><span class="info-icon">📋</span><div class="info-text"><h4>Contract obligatoriu</h4><p>Husleieloven cere contract scris. Îl generăm noi în norvegiană + română.</p></div></div><div class="info-row"><span class="info-icon">💰</span><div class="info-text"><h4>Depozit (Depositum)</h4><p>Max 6 luni chirie. Trebuie în cont bancar separat pe numele chiriașului.</p></div></div><div class="info-row"><span class="info-icon">📢</span><div class="info-text"><h4>Declarare venit chirie</h4><p>Scutit dacă închiriezi max 50% din locuința proprie și sub 20.000 NOK/an.</p></div></div><div class="modal-form" style="margin-top:16px"><button class="btn-modal" onclick="showResult('res-ghid','✅ Pachet proprietar generat: Contract bilingv + Ghid depozit bancar + Declarare fiscală + Drepturi proprietar Husleieloven.','green')">📦 Descarcă pachetul proprietar</button><div class="modal-result" id="res-ghid"></div></div></div></div></div>
+
+<script>
+// ── PAGE SWITCHING ──
+function switchPage(id, tabEl, sidebarEl, bnEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (tabEl) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+  }
+  if (sidebarEl) {
+    document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+    sidebarEl.classList.add('active');
+  }
+  if (bnEl) {
+    document.querySelectorAll('.bn').forEach(b => b.classList.remove('active'));
+    bnEl.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+// ── MODALS ──
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(o => closeModal(o.id));
+});
+
+// ── RESULTS ──
+function showResult(id, msg, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'modal-result show' + (type === 'red' ? ' error' : '');
+  el.innerHTML = msg;
+}
+
+// ── ORG CHECK ──
+function checkOrg() {
+  const v = document.getElementById('orgnr-input').value.replace(/\s/g, '');
+  if (v.length < 8) { showResult('res-org','❌ Introduceți un Org.nr valid (9 cifre).','red'); return; }
+  setTimeout(() => {
+    showResult('res-org', `✅ <strong>Brreg.no — Verificat!</strong><br>
+Org.nr: ${v.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')}<br>
+Status: ✅ Activ · MVA Registrert: ✅ · Ansatte: 4<br>
+Adresă: Karl Johans gate 1, 0154 Oslo<br>
+Revisor: Hansen & Co Regnskap AS<br>
+<span style="color:var(--green);font-weight:700">✅ SIGUR — Fără restanțe fiscale detectate</span>`,'green');
+  }, 800);
+}
+
+// ── FACTURA ──
+function genFactura() {
+  const suma = parseFloat(document.getElementById('fact-suma').value) || 0;
+  const mva = parseInt(document.getElementById('fact-mva').value);
+  if (!suma) { showResult('res-fact','❌ Introduceți suma.','red'); return; }
+  const mvaSuma = suma * mva / 100;
+  const total = suma + mvaSuma;
+  const kid = Math.floor(Math.random() * 900000000 + 100000000);
+  showResult('res-fact', `✅ <strong>Factură generată!</strong><br>
+Subtotal: <strong>${suma.toLocaleString('no')} NOK</strong><br>
+MVA ${mva}%: <strong>${mvaSuma.toLocaleString('no')} NOK</strong><br>
+<strong>Total: ${total.toLocaleString('no')} NOK</strong><br>
+KID: <code>${kid}</code><br>
+PDF gata de descărcat și trimis.`, 'green');
+}
+
+// ── MVA ──
+function calcMVA() {
+  const inc = parseFloat(document.getElementById('mva-in').value) || 0;
+  const out = parseFloat(document.getElementById('mva-out').value) || 0;
+  if (!inc) { showResult('res-mva','❌ Introduceți sumele.','red'); return; }
+  const inc25 = inc * 0.25;
+  const out25 = out * 0.25;
+  const dePlata = inc25 - out25;
+  showResult('res-mva', `📊 <strong>Calcul MVA</strong><br>
+Utgående MVA (25%): <strong>${inc25.toLocaleString('no')} NOK</strong><br>
+Inngående MVA (25%): <strong>-${out25.toLocaleString('no')} NOK</strong><br>
+<strong>${dePlata > 0 ? '💳 De plătit: ' + dePlata.toLocaleString('no') + ' NOK' : '🎉 De recuperat: ' + Math.abs(dePlata).toLocaleString('no') + ' NOK'}</strong><br>
+${dePlata > 0 ? '⚠️ Termen plată: 10 ale lunii viitoare.' : '✅ Vei primi restituirea în 3-6 săptămâni.'}`, 'green');
+}
+
+// ── DIURNA ──
+function calcDiurna() {
+  const tarif = parseInt(document.getElementById('diurna-tip').value);
+  const zile = parseInt(document.getElementById('diurna-zile').value) || 0;
+  if (!zile) { showResult('res-diurna','❌ Introduceți numărul de zile.','red'); return; }
+  const total = tarif * zile;
+  showResult('res-diurna', `🧮 <strong>Calcul Diurnă 2025</strong><br>
+Tarif: <strong>${tarif} NOK/zi</strong><br>
+Zile: <strong>${zile}</strong><br>
+<strong>Total: ${total.toLocaleString('no')} NOK</strong><br>
+✅ Sumă neimpozabilă conform Statens satser 2025.`, 'green');
+}
+
+// ── CASHFLOW ──
+function calcCashflow() {
+  const v = parseFloat(document.getElementById('cf-venituri').value) || 0;
+  const c = parseFloat(document.getElementById('cf-chelt').value) || 0;
+  const mva = parseFloat(document.getElementById('cf-mva').value) || 0;
+  if (!v) { showResult('res-cf','❌ Introduceți veniturile lunare.','red'); return; }
+  const lunar = v - c;
+  const trim = lunar * 3 - mva;
+  showResult('res-cf', `📊 <strong>Previziune 90 zile</strong><br>
+Cash-flow lunar net: <strong>${lunar.toLocaleString('no')} NOK</strong><br>
+Cash-flow trimestrial (după MVA): <strong>${trim.toLocaleString('no')} NOK</strong><br>
+${trim < 20000 ? '⚠️ <strong>Atenție</strong> — rezervă insuficientă. Recomandăm să pui deoparte MVA lunar.' : '✅ Situație sănătoasă — rezervă suficientă pentru MVA trimestrial.'}`, 'green');
+}
+
+// ── CONTRACT CHECK ──
+function checkContract() {
+  const sal = parseFloat(document.getElementById('cc-salariu').value) || 0;
+  const ore = parseFloat(document.getElementById('cc-ore').value) || 0;
+  const concediu = parseInt(document.getElementById('cc-concediu').value) || 0;
+  if (!sal) { showResult('res-cc','❌ Introduceți salariul.','red'); return; }
+  const minSal = parseInt(document.getElementById('cc-industrie').value);
+  const minLunar = Math.round(minSal / 12);
+  const oraNormala = 37.5;
+  const ok = sal >= minLunar && ore <= oraNormala && concediu >= 25;
+  showResult('res-cc', `💼 <strong>Analiza Contractului</strong><br>
+Salariu: ${sal >= minLunar ? '✅' : '❌'} <strong>${sal.toLocaleString('no')} NOK</strong> (minim sector: ${minLunar.toLocaleString('no')} NOK)<br>
+Ore/săptămână: ${ore <= oraNormala ? '✅' : '⚠️'} <strong>${ore}h</strong> (max legal: 40h)<br>
+Concediu: ${concediu >= 25 ? '✅' : '❌'} <strong>${concediu} zile</strong> (minim legal: 25 zile)<br>
+<strong>${ok ? '✅ Contractul este conform legii norvegiene.' : '⚠️ Contractul are probleme — consultați un avocat.'}</strong>`, ok ? 'green' : 'red');
+}
+
+// ── BUY vs RENT ──
+function calcBuyRent() {
+  const pret = parseFloat(document.getElementById('br-pret').value) || 0;
+  const avans = parseFloat(document.getElementById('br-avans').value) || 20;
+  const chirie = parseFloat(document.getElementById('br-chirie').value) || 0;
+  const ani = parseInt(document.getElementById('br-ani').value) || 10;
+  if (!pret || !chirie) { showResult('res-br','❌ Completați toate câmpurile.','red'); return; }
+  const imprumut = pret * (1 - avans/100);
+  const rataLunara = Math.round(imprumut * 0.045 / 12 + imprumut / (ani * 12));
+  const totalCumparare = rataLunara * ani * 12 + pret * 0.025 + 685;
+  const totalChirie = chirie * ani * 12;
+  const diff = totalCumparare - totalChirie;
+  showResult('res-br', `⚖️ <strong>Analiză pe ${ani} ani</strong><br>
+Rată lunară estimată: <strong>${rataLunara.toLocaleString('no')} NOK</strong><br>
+Cost total cumpărare: <strong>${(totalCumparare/1000).toFixed(0)}k NOK</strong><br>
+Cost total chirie: <strong>${(totalChirie/1000).toFixed(0)}k NOK</strong><br>
+<strong>${diff > 0 ? '🏘️ Chiria este mai ieftină cu ' + (diff/1000).toFixed(0) + 'k NOK pe ' + ani + ' ani. Dar cumpărarea îți aduce capital propriu.' : '🏠 Cumpărarea este mai avantajoasă cu ' + Math.abs(diff/1000).toFixed(0) + 'k NOK pe ' + ani + ' ani.'}</strong>`, 'green');
+}
+
+// ── DOKUMENTAVGIFT ──
+function calcDok() {
+  const pret = parseFloat(document.getElementById('dok-pret').value) || 0;
+  const tip = document.getElementById('dok-tip').value;
+  if (!pret) { showResult('res-dok','❌ Introduceți prețul proprietății.','red'); return; }
+  const dok = tip === 'selveier' ? Math.round(pret * 0.025) : 0;
+  const tingl = 685;
+  const total = dok + tingl;
+  showResult('res-dok', `🏷️ <strong>Taxe la achiziție</strong><br>
+Dokumentavgift (2.5%): <strong>${dok.toLocaleString('no')} NOK</strong><br>
+Tinglysningsgebyr: <strong>${tingl} NOK</strong><br>
+<strong>Total costuri: ${total.toLocaleString('no')} NOK</strong><br>
+${tip === 'andel' ? '✅ Andel/Aksje — fără Dokumentavgift! Economisești ' + (pret*0.025).toLocaleString('no') + ' NOK față de Selveier.' : ''}`, 'green');
+}
+
+// ── SANATATE FINANCIARA ──
+function calcSanatate() {
+  const venit = parseFloat(document.getElementById('san-venit').value) || 0;
+  const datorii = parseFloat(document.getElementById('san-datorii').value) || 0;
+  const economii = parseFloat(document.getElementById('san-economii').value) || 0;
+  if (!venit) { showResult('res-san','❌ Completați câmpurile.','red'); return; }
+  const maxCredit = venit * 5;
+  const avansNeces = Math.round(maxCredit * 0.15);
+  const dtiratio = datorii / venit;
+  const score = dtiratio < 2 && economii > avansNeces ? 'EXCELENT 🟢' : dtiratio < 4 ? 'BUN 🟡' : 'RISC 🔴';
+  showResult('res-san', `🏦 <strong>Raport Sănătate Financiară</strong><br>
+Credit maxim posibil: <strong>${maxCredit.toLocaleString('no')} NOK</strong><br>
+Avans necesar (15%): <strong>${avansNeces.toLocaleString('no')} NOK</strong><br>
+Economii disponibile: <strong>${economii.toLocaleString('no')} NOK</strong><br>
+Scor: <strong>${score}</strong><br>
+${economii >= avansNeces ? '✅ Ești eligibil pentru credit ipotecar.' : '⚠️ Mai ai nevoie de ' + (avansNeces - economii).toLocaleString('no') + ' NOK economii.'}`, 'green');
+}
+
+// ── PENSIE ──
+function calcPensie() {
+  const ani = parseInt(document.getElementById('pen-ani').value) || 0;
+  const sal = parseFloat(document.getElementById('pen-sal').value) || 0;
+  if (!ani || !sal) { showResult('res-pen','❌ Completați câmpurile.','red'); return; }
+  const pensieNO = Math.round(sal * 0.18 * ani / 40 / 12);
+  showResult('res-pen', `👴 <strong>Estimare pensie Norvegia</strong><br>
+Ani contribuție: <strong>${ani} ani</strong><br>
+Pensie lunară estimată: <strong>${pensieNO.toLocaleString('no')} NOK/lună</strong><br>
+✅ La 67 ani (pensie normală Norvegia)<br>
+ℹ️ Verifica suma exactă pe <strong>norskpensjon.no</strong> cu BankID.`, 'green');
+}
+
+// ── SEMAFOR ──
+function calcSemafor() {
+  const venit = parseFloat(document.getElementById('sem-venit').value) || 0;
+  const platit = parseFloat(document.getElementById('sem-platit').value) || 0;
+  if (!venit) { showResult('res-sem','❌ Completați câmpurile.','red'); return; }
+  const datorat = venit * 0.22;
+  const diff = datorat - platit;
+  showResult('res-sem', `🚦 <strong>Semaforul Taxelor</strong><br>
+Impozit datorat estimat (22%): <strong>${datorat.toLocaleString('no')} NOK</strong><br>
+Impozit reținut deja: <strong>${platit.toLocaleString('no')} NOK</strong><br>
+<strong>${diff > 0 ? '🔴 BAKSMELL — Vei datora ' + diff.toLocaleString('no') + ' NOK în plus. Acționați acum!' : '🟢 OK — Vei primi restituire de ' + Math.abs(diff).toLocaleString('no') + ' NOK.'}</strong>`, diff > 0 ? 'red' : 'green');
+}
+
+// ── HOBBY vs BUSINESS ──
+function testHobby() {
+  const venit = parseFloat(document.getElementById('hb-venit').value) || 0;
+  const tip = document.getElementById('hb-tip').value;
+  if (!venit) { showResult('res-hb','❌ Introduceți venitul.','red'); return; }
+  let status;
+  if (venit < 1000) status = '✅ <strong>Hobby pur</strong> — Sub 1.000 NOK. Nicio declarație necesară.';
+  else if (venit < 50000 && tip === 'craft') status = '🟡 <strong>Hobby cu venit</strong> — Declari în Skattemelding ca venit suplimentar. ENK nu este obligatoriu.';
+  else if (venit >= 50000) status = '🔴 <strong>Activitate comercială</strong> — Depășești 50.000 NOK/an. <strong>Înregistrare ENK obligatorie</strong> + MVA dacă treci 50.000 NOK.';
+  else status = '🟡 <strong>Zonă gri</strong> — Recomandăm consultarea unui contabil. Venit: ' + venit.toLocaleString('no') + ' NOK.';
+  showResult('res-hb', status, venit >= 50000 ? 'red' : 'green');
+}
+
+// ── LØNNSOPPGAVE ──
+function calcLonnsoppgave() {
+  const v = parseFloat(document.getElementById('lo-venit').value) || 0;
+  if (!v) { showResult('res-lo','❌ Introduceți venitul.','red'); return; }
+  let msg;
+  if (v < 1000) msg = '✅ Sub 1.000 NOK — Nicio declarație necesară.';
+  else if (v <= 10000) msg = '🟡 Între 1.000-10.000 NOK — Angajatorul raportează prin a-melding simplificat. Tu nu faci nimic extra.';
+  else msg = '⚠️ Peste 10.000 NOK — Angajatorul trebuie să depună a-melding complet cu skatt. Verifică că primești lønnsslipp lunar!';
+  showResult('res-lo', `📋 <strong>Lønnsoppgave Status</strong><br>Venit: ${v.toLocaleString('no')} NOK/an<br>${msg}`, 'green');
+}
+
+// ── OCAZIONAL ──
+function calcOcazional() {
+  const castigat = parseFloat(document.getElementById('oc-castigat').value) || 0;
+  const limita = 6000;
+  const ramas = limita - castigat;
+  showResult('res-oc', `🔢 <strong>Status Limită 6.000 NOK</strong><br>
+Câștigat: <strong>${castigat.toLocaleString('no')} NOK</strong><br>
+Limită: <strong>6.000 NOK</strong><br>
+${ramas > 0 ? '✅ Poți câștiga încă <strong>' + ramas.toLocaleString('no') + ' NOK</strong> de la acest angajator fără obligații suplimentare.' : '🔴 <strong>Limita depășită cu ' + Math.abs(ramas).toLocaleString('no') + ' NOK!</strong> Angajatorul trebuie să te înregistreze ca angajat.'}`, ramas > 0 ? 'green' : 'red');
+}
+
+// ── DEDUCERI ──
+function calcDeduceri() {
+  const km = parseFloat(document.getElementById('ded-km').value) || 0;
+  const unelte = parseFloat(document.getElementById('ded-unelte').value) || 0;
+  const ho = parseFloat(document.getElementById('ded-homeoffice').value) || 0;
+  const dedKm = km * 230 * 1.56; // 230 zile lucratoare, 1.56 NOK/km
+  const dedUnelte = unelte * 0.22;
+  const dedHO = ho * 1850 * 0.22;
+  const total = Math.round(dedKm + dedUnelte + dedHO);
+  showResult('res-ded', `💰 <strong>Deduceri Fiscale Estimate</strong><br>
+Transport (${km}km/zi): <strong>${Math.round(dedKm).toLocaleString('no')} NOK</strong><br>
+Unelte / Echipament: <strong>${Math.round(dedUnelte).toLocaleString('no')} NOK</strong><br>
+Home office: <strong>${Math.round(dedHO).toLocaleString('no')} NOK</strong><br>
+<strong>✅ Total de recuperat: ${total.toLocaleString('no')} NOK</strong>`, 'green');
+}
+
+// ── ENERGIE ──
+function calcEnergie() {
+  const kwh = parseFloat(document.getElementById('en-kwh').value) || 0;
+  if (!kwh) { showResult('res-en','❌ Introduceți consumul.','red'); return; }
+  const pret = 0.89;
+  const factura = Math.round(kwh * pret);
+  const tibber = Math.round(kwh * 0.71);
+  showResult('res-en', `⚡ <strong>Estimare Factură Curent</strong><br>
+Consum: <strong>${kwh.toLocaleString('no')} kWh/lună</strong><br>
+Factură estimată (0.89 NOK/kWh): <strong>${factura.toLocaleString('no')} NOK/lună</strong><br>
+Cu Tibber (variabil): <strong>${tibber.toLocaleString('no')} NOK/lună</strong><br>
+✅ Economie potențială: <strong>${(factura-tibber).toLocaleString('no')} NOK/lună</strong>`, 'green');
+}
+
+// ── ORACLE CHAT ──
+const oracleReplies = {
+  'salariu': '💼 Salariul minim în construcții este de aprox. 232 NOK/oră conform acordului colectiv (Tariffavtalen). Angajatorii din HoReCa au minim 192 NOK/oră. Orice sub aceste valori este ilegal.',
+  'concediu': '🏖️ Conform Ferieloven, ai dreptul la minimum 25 zile lucrătoare de concediu pe an (5 săptămâni). Poți alege când să îți iei concediul, cu notificare de 2 luni.',
+  'chirie': '🏠 Husleieloven îți protejează ca chiriaș. Proprietarul nu poate mări chiria mai mult de 1x/an cu max indicele KPI. Depozitul max este 6 luni chirie.',
+  'mva': '📊 MVA (Merverdiavgift) este TVA-ul norvegian. Rata standard: 25%. Alimente: 15%. Transport pasageri: 12%. Dacă ai venituri peste 50.000 NOK/an, înregistrarea MVA este obligatorie.',
+  'concediere': '⚖️ Conform Arbeidsmiljøloven, concedierea trebuie să fie "saklig begrunnet" (justificată obiectiv). Ai 8 săptămâni perioadă de preaviz (după 10 ani = 3 luni). Poți contesta la Forliksrådet.',
+  'enk': '🏢 ENK (Enkeltpersonforetak) este firma individuală. Nu ai capital minim. Plătești 22% impozit profit + trinnskatt (dacă depășești 190.350 NOK). Raportezi anual la Skatteetaten.',
+  'default': '🧠 Întrebare bună! Această situație implică mai multe aspecte din legislația norvegiană. Îți recomand să folosești serviciul "Consultații Video" pentru o analiză detaliată cu un specialist. Sau reformulează întrebarea cu cuvinte cheie ca: salariu, concediu, MVA, ENK, chirie, concediere.'
+};
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const win = document.getElementById('chat-window');
+  win.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  input.value = '';
+  win.scrollTop = win.scrollHeight;
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let reply = oracleReplies.default;
+    for (const [key, val] of Object.entries(oracleReplies)) {
+      if (key !== 'default' && lower.includes(key)) { reply = val; break; }
+    }
+    win.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+    win.scrollTop = win.scrollHeight;
+  }, 600);
+}
+
+// ── SEARCH ──
+function doSearch() {
+  const q = document.getElementById('globalSearch').value.toLowerCase();
+  if (!q) return;
+  if (q.includes('mva') || q.includes('taxa') || q.includes('factura')) switchPage('contabilitate', document.querySelectorAll('.nav-tab')[1]);
+  else if (q.includes('contract') || q.includes('avocat') || q.includes('legal')) switchPage('legal', document.querySelectorAll('.nav-tab')[2]);
+  else if (q.includes('chirie') || q.includes('apartament') || q.includes('casa')) switchPage('imobiliare', document.querySelectorAll('.nav-tab')[3]);
+  else if (q.includes('munca') || q.includes('salariu') || q.includes('angajare')) switchPage('munca', document.querySelectorAll('.nav-tab')[4]);
+  else if (q.includes('grant') || q.includes('finantare') || q.includes('innovasjon')) switchPage('granturi', document.querySelectorAll('.nav-tab')[5]);
+  else if (q.includes('udi') || q.includes('permis') || q.includes('imigrare')) switchPage('imigrare', document.querySelectorAll('.nav-tab')[6]);
+}
+document.getElementById('globalSearch').addEventListener('keydown', e => { if (e.key==='Enter') doSearch(); });
+</script>
+</body>
+</html>
